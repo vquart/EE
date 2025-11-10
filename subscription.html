@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاشتراك - نظام إدارة التعليم</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #0a977a;
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --border-radius: 12px;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+        
+        .under-development {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .development-icon {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .under-development h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .under-development p {
+            color: #777;
+            max-width: 500px;
+            margin: 0 auto 20px;
+        }
+        
+        .nav-container {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #777;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>الاشتراك</h1>
+        </div>
+        
+        <div class="under-development">
+            <div class="development-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h2>قيد التطوير</h2>
+            <p>نعمل حالياً على تطوير نظام الاشتراكات والميزات المتقدمة. ترقبوا الإصدار القادم.</p>
+        </div>
+    </div>
+    
+    <!-- شريط التنقل -->
+    <div class="nav-container">
+        <a href="classes.html" class="nav-item">
+            <i class="fas fa-users"></i>
+            الفصول
+        </a>
+        <a href="preparation.html" class="nav-item">
+            <i class="fas fa-book"></i>
+            التحضير
+        </a>
+        <a href="evidence.html" class="nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            الشواهد
+        </a>
+        <a href="ai.html" class="nav-item">
+            <i class="fas fa-robot"></i>
+            الذكاء الاصطناعي
+        </a>
+        <a href="settings.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+            الإعدادات
+        </a>
+    </div>
+</body>
+</html>

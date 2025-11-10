@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القوالب - نظام إدارة التعليم</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #0a977a;
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --border-radius: 12px;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+            color: var(--primary-color);
+        }
+        
+        .template-categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .category-btn {
+            background-color: white;
+            color: var(--text-color);
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            min-width: 120px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .category-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .template-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .template-preview {
+            height: 180px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .template-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .template-card:hover .template-preview img {
+            transform: scale(1.05);
+        }
+        
+        .template-info {
+            padding: 15px;
+        }
+        
+        .template-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0 0 5px 0;
+            color: var(--primary-color);
+        }
+        
+        .template-description {
+            font-size: 14px;
+            color: #777;
+            margin: 0;
+        }
+        
+        .template-actions {
+            padding: 0 15px 15px 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 8px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .edit-btn {
+            background-color: #e7f6f3;
+            color: var(--primary-color);
+        }
+        
+        .use-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        .nav-container {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            z-index: 50;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #777;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .template-editor {
+            margin-top: 20px;
+        }
+        
+        .editor-section {
+            margin-bottom: 20px;
+        }
+        
+        .editor-section h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .editor-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .control-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .control-input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .color-picker {
+            min-width: 100px;
+        }
+        
+        .text-input {
+            min-width: 250px;
+        }
+        
+        .preview-section {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .save-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .save-btn:hover {
+            background-color: #077a61;
+        }
+        
+        .certificate-preview {
+            width: 100%;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        
+        .wheel-preview {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .wheel-canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .letter-preview {
+            width: 100%;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        
+        .template-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(10, 151, 122, 0.9);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .templates-grid {
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            }
+            
+            .template-preview {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>القوالب</h1>
+        </div>
+        
+        <!-- أقسام القوالب -->
+        <div class="template-categories">
+            <button class="category-btn active" data-category="all">جميع القوالب</button>
+            <button class="category-btn" data-category="reports">التقارير</button>
+            <button class="category-btn" data-category="wheel">عجلة اختيار الطلاب</button>
+            <button class="category-btn" data-category="certificates">الشهادات</button>
+            <button class="category-btn" data-category="letters">الخطابات</button>
+        </div>
+        
+        <!-- عرض القوالب -->
+        <div class="templates-grid" id="templatesGrid">
+            <!-- سيتم ملؤها بواسطة JavaScript -->
+        </div>
+    </div>
+    
+    <!-- شريط التنقل -->
+    <div class="nav-container">
+        <a href="classes.html" class="nav-item">
+            <i class="fas fa-users"></i>
+            الفصول
+        </a>
+        <a href="preparation.html" class="nav-item">
+            <i class="fas fa-book"></i>
+            التحضير
+        </a>
+        <a href="evidence.html" class="nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            الشواهد
+        </a>
+        <a href="templates.html" class="nav-item active">
+            <i class="fas fa-file-alt"></i>
+            القوالب
+        </a>
+        <a href="ai.html" class="nav-item">
+            <i class="fas fa-robot"></i>
+            الذكاء الاصطناعي
+        </a>
+        <a href="settings.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+            الإعدادات
+        </a>
+    </div>
+    
+    <!-- مودال تحرير قالب -->
+    <div class="modal-overlay" id="templateModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeTemplateModal">&times;</button>
+            <div class="modal-header">
+                <h2 id="templateModalTitle">تحرير القالب</h2>
+            </div>
+            
+            <div class="template-editor" id="templateEditor">
+                <!-- سيتم ملؤها بواسطة JavaScript حسب نوع القالب -->
+            </div>
+            
+            <button id="saveTemplate" class="save-btn">
+                حفظ التغييرات
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات القوالب - سيتم تخزينها في localStorage
+        const defaultTemplates = [
+            // قوالب الشهادات
+            {
+                id: "cert1",
+                name: "شهادة شكر وتقدير - تصميم ذهبي",
+                description: "شهادة شكر رسمية بتصميم أنيق ذهبي",
+                category: "certificates",
+                previewImage: "images/templates/cert1.png",
+                content: {
+                    title: "شهادة شكر وتقدير",
+                    bgColor: "#ffffff",
+                    borderColor: "#d4af37",
+                    textColor: "#333333",
+                    headerText: "شهادة شكر وتقدير",
+                    bodyText: "تُمنح هذه الشهادة تقديراً للجهود المتميزة والأداء المتفوق",
+                    recipientText: "{اسم الطالب}",
+                    footerText: "مع خالص التقدير والاحترام",
+                    signature: "المدير"
+                }
+            },
+            {
+                id: "cert2",
+                name: "شهادة تفوق - تصميم أزرق",
+                description: "شهادة تفوق أكاديمي بتصميم أنيق أزرق",
+                category: "certificates",
+                previewImage: "images/templates/cert2.png",
+                content: {
+                    title: "شهادة تفوق أكاديمي",
+                    bgColor: "#f5f9ff",
+                    borderColor: "#1e88e5",
+                    textColor: "#333333",
+                    headerText: "شهادة تفوق أكاديمي",
+                    bodyText: "نشهد بأن الطالب المتفوق قد حقق مستويات أكاديمية متميزة",
+                    recipientText: "{اسم الطالب}",
+                    footerText: "نتمنى له دوام التوفيق والنجاح",
+                    signature: "مدير المدرسة"
+                }
+            },
+            {
+                id: "cert3",
+                name: "شهادة مشاركة - تصميم أخضر",
+                description: "شهادة مشاركة في الأنشطة المدرسية",
+                category: "certificates",
+                previewImage: "images/templates/cert3.png",
+                content: {
+                    title: "شهادة مشاركة",
+                    bgColor: "#f5fff9",
+                    borderColor: "#43a047",
+                    textColor: "#333333",
+                    headerText: "شهادة مشاركة في الأنشطة المدرسية",
+                    bodyText: "نشهد بمشاركة الطالب الفعالة في الأنشطة المدرسية للعام الدراسي",
+                    recipientText: "{اسم الطالب}",
+                    footerText: "شكراً لجهودكم المتميزة",
+                    signature: "رائد النشاط"
+                }
+            },
+            
+            // قوالب عجلة اختيار الطلاب
+            {
+                id: "wheel1",
+                name: "عجلة اختيار الطلاب - الألوان الأساسية",
+                description: "عجلة تفاعلية لاختيار الطلاب بشكل عشوائي",
+                category: "wheel",
+                previewImage: "images/templates/wheel1.png",
+                content: {
+                    title: "عجلة اختيار الطلاب",
+                    bgColors: ["#FF5252", "#2196F3", "#4CAF50", "#FFC107", "#9C27B0", "#00BCD4"],
+                    textColor: "#ffffff",
+                    spinTime: 5,
+                    soundEnabled: true
+                }
+            },
+            {
+                id: "wheel2",
+                name: "عجلة اختيار الطلاب - ألوان هادئة",
+                description: "عجلة هادئة الألوان لاختيار الطلاب بشكل عشوائي",
+                category: "wheel",
+                previewImage: "images/templates/wheel2.png",
+                content: {
+                    title: "عجلة الاختيار العشوائي",
+                    bgColors: ["#80CBC4", "#A5D6A7", "#FFF59D", "#FFCC80", "#FFAB91", "#B39DDB"],
+                    textColor: "#333333",
+                    spinTime: 4,
+                    soundEnabled: true
+                }
+            },
+            
+            // قوالب التقارير
+            {
+                id: "report1",
+                name: "تقرير أداء الفصل",
+                description: "تقرير شامل لأداء الفصل خلال الفترة الدراسية",
+                category: "reports",
+                previewImage: "images/templates/report1.png",
+                content: {
+                    title: "تقرير أداء الفصل",
+                    headerColor: "#0a977a",
+                    textColor: "#333333",
+                    showAttendance: true,
+                    showGrades: true,
+                    showActivities: true,
+                    footerText: "يرجى التواصل مع إدارة المدرسة للاستفسارات"
+                }
+            },
+            {
+                id: "report2",
+                name: "تقرير أداء الطالب الفردي",
+                description: "تقرير مفصل لأداء الطالب في جميع المواد",
+                category: "reports",
+                previewImage: "images/templates/report2.png",
+                content: {
+                    title: "تقرير أداء الطالب",
+                    headerColor: "#1e88e5",
+                    textColor: "#333333",
+                    showAttendance: true,
+                    showGrades: true,
+                    showActivities: true,
+                    showBehavior: true,
+                    footerText: "نتمنى للطالب التوفيق والنجاح"
+                }
+            },
+            
+            // قوالب الخطابات
+            {
+                id: "letter1",
+                name: "خطاب لأولياء الأمور",
+                description: "خطاب رسمي موجه لأولياء الأمور",
+                category: "letters",
+                previewImage: "images/templates/letter1.png",
+                content: {
+                    title: "خطاب لأولياء الأمور",
+                    headerText: "السادة أولياء الأمور الكرام،",
+                    bodyText: "نرجو التكرم بالعلم أن المدرسة ستقيم فعالية [اسم الفعالية] يوم [التاريخ] الساعة [الوقت]. نرجو حضور أبنائكم في الموعد المحدد.",
+                    footerText: "وتفضلوا بقبول فائق الاحترام والتقدير،",
+                    signature: "إدارة المدرسة",
+                    letterHead: true,
+                    showDate: true,
+                    showLogo: true,
+                    logoPosition: "right"
+                }
+            },
+            {
+                id: "letter2",
+                name: "خطاب دعوة لحضور اجتماع",
+                description: "خطاب دعوة لحضور اجتماع أولياء الأمور",
+                category: "letters",
+                previewImage: "images/templates/letter2.png",
+                content: {
+                    title: "دعوة لحضور اجتماع",
+                    headerText: "السيد ولي أمر الطالب/ـة [اسم الطالب] المحترم،",
+                    bodyText: "يسر إدارة المدرسة دعوتكم لحضور اجتماع أولياء الأمور الذي سيعقد يوم [اليوم] الموافق [التاريخ] الساعة [الوقت]، وذلك لمناقشة مستوى الطلاب والخطط المستقبلية.",
+                    footerText: "نشكر لكم حرصكم على متابعة أبنائكم،",
+                    signature: "مدير/ة المدرسة",
+                    letterHead: true,
+                    showDate: true,
+                    showLogo: true,
+                    logoPosition: "center"
+                }
+            }
+        ];
+        
+        // المزيد من القوالب
+        const moreTemplates = [
+            // المزيد من الشهادات
+            {
+                id: "cert4",
+                name: "شهادة تميز سلوكي",
+                description: "شهادة تكريم للسلوك المثالي",
+                category: "certificates",
+                previewImage: "images/templates/cert4.png",
+                content: {
+                    title: "شهادة تميز سلوكي",
+                    bgColor: "#fff9f5",
+                    borderColor: "#ff7043",
+                    textColor: "#333333",
+                    headerText: "شهادة تميز سلوكي",
+                    bodyText: "تُمنح هذه الشهادة للطالب/ة المتميز/ة في السلوك والأخلاق الحميدة",
+                    recipientText: "{اسم الطالب}",
+                    footerText: "استمر في تميزك",
+                    signature: "المرشد الطلابي"
+                }
+            },
+            {
+                id: "cert5",
+                name: "شهادة إتمام دورة",
+                description: "شهادة إتمام دورة تدريبية",
+                category: "certificates",
+                previewImage: "images/templates/cert5.png",
+                content: {
+                    title: "شهادة إتمام دورة تدريبية",
+                    bgColor: "#f5f5ff",
+                    borderColor: "#7e57c2",
+                    textColor: "#333333",
+                    headerText: "شهادة إتمام دورة تدريبية",
+                    bodyText: "نشهد بأن الطالب/ة قد أتم/ت دورة {اسم الدورة} بنجاح",
+                    recipientText: "{اسم الطالب}",
+                    footerText: "بعدد ساعات: {عدد الساعات}",
+                    signature: "مدرب الدورة"
+                }
+            },
+            
+            // المزيد من التقارير
+            {
+                id: "report3",
+                name: "تقرير النشاط الشهري",
+                description: "تقرير الأنشطة المدرسية الشهرية",
+                category: "reports",
+                previewImage: "images/templates/report3.png",
+                content: {
+                    title: "تقرير النشاط الشهري",
+                    headerColor: "#ff7043",
+                    textColor: "#333333",
+                    showParticipants: true,
+                    showAchievements: true,
+                    showPhotos: true,
+                    footerText: "تم إعداد التقرير بواسطة رائد النشاط"
+                }
+            },
+            {
+                id: "report4",
+                name: "تقرير حضور الطلاب",
+                description: "تقرير إحصائي لحضور الطلاب",
+                category: "reports",
+                previewImage: "images/templates/report4.png",
+                content: {
+                    title: "تقرير حضور الطلاب",
+                    headerColor: "#7e57c2",
+                    textColor: "#333333",
+                    showChart: true,
+                    showTable: true,
+                    showSummary: true,
+                    periodType: "شهري",
+                    footerText: "يرجى متابعة حالات الغياب المتكرر"
+                }
+            },
+            
+            // المزيد من عجلات الاختيار
+            {
+                id: "wheel3",
+                name: "عجلة الاختيار - تصميم المرح",
+                description: "عجلة اختيار بتصميم مرح للطلاب الصغار",
+                category: "wheel",
+                previewImage: "images/templates/wheel3.png",
+                content: {
+                    title: "عجلة المرح",
+                    bgColors: ["#FF4081", "#FFEB3B", "#00E676", "#40C4FF", "#FF5252", "#EA80FC"],
+                    textColor: "#ffffff",
+                    spinTime: 6,
+                    soundEnabled: true,
+                    showConfetti: true
+                }
+            },
+            
+            // المزيد من الخطابات
+            {
+                id: "letter3",
+                name: "خطاب شكر لمتطوع",
+                description: "خطاب شكر وتقدير للمتطوعين في الأنشطة المدرسية",
+                category: "letters",
+                previewImage: "images/templates/letter3.png",
+                content: {
+                    title: "خطاب شكر وتقدير",
+                    headerText: "السيد/ة [اسم المتطوع/ة] المحترم/ة،",
+                    bodyText: "تتقدم إدارة المدرسة بجزيل الشكر والتقدير لجهودكم المتميزة في [اسم النشاط]. إن مساهمتكم كان لها أثر كبير في إنجاح الفعالية ونتطلع لمزيد من التعاون مستقبلاً.",
+                    footerText: "مع خالص التقدير والاحترام،",
+                    signature: "مدير/ة المدرسة",
+                    letterHead: true,
+                    showDate: true,
+                    showLogo: true,
+                    logoPosition: "right"
+                }
+            }
+        ];
+        
+        // دمج جميع القوالب
+        const allTemplates = [...defaultTemplates, ...moreTemplates];
+        
+        // المتغيرات العامة
+        let currentCategory = 'all';
+        let currentTemplateId = null;
+        
+        // عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل القوالب من التخزين المحلي أو استخدام القوالب الافتراضية
+            let templates = JSON.parse(localStorage.getItem('templates')) || allTemplates;
+            
+            // إذا لم تكن متوفرة في التخزين المحلي، قم بتخزينها
+            if (!localStorage.getItem('templates')) {
+                localStorage.setItem('templates', JSON.stringify(allTemplates));
+            }
+            
+            // عرض القوالب
+            renderTemplates(templates, currentCategory);
+            
+            // إضافة معالجات الأحداث
+            addEventListeners();
+        });
+        
+        // عرض القوالب في الشبكة
+        function renderTemplates(templates, category) {
+            const grid = document.getElementById('templatesGrid');
+            grid.innerHTML = '';
+            
+            // تصفية القوالب حسب الفئة
+            let filteredTemplates = templates;
+            if (category !== 'all') {
+                filteredTemplates = templates.filter(template => template.category === category);
+            }
+            
+            if (filteredTemplates.length === 0) {
+                grid.innerHTML = '<div class="text-center p-5">لا توجد قوالب في هذه الفئة</div>';
+                return;
+            }
+            
+            // إنشاء بطاقات القوالب
+            filteredTemplates.forEach(template => {
+                const templateCard = document.createElement('div');
+                templateCard.className = 'template-card';
+                templateCard.dataset.id = template.id;
+                
+                // إضافة وسم الفئة
+                let categoryName = '';
+                switch(template.category) {
+                    case 'certificates': categoryName = 'شهادة'; break;
+                    case 'reports': categoryName = 'تقرير'; break;
+                    case 'wheel': categoryName = 'عجلة'; break;
+                    case 'letters': categoryName = 'خطاب'; break;
+                }
+                
+                templateCard.innerHTML = `
+                    <div class="template-tag">${categoryName}</div>
+                    <div class="template-preview">
+                        <img src="${template.previewImage || 'images/template-placeholder.png'}" alt="${template.name}">
+                    </div>
+                    <div class="template-info">
+                        <h3 class="template-name">${template.name}</h3>
+                        <p class="template-description">${template.description}</p>
+                    </div>
+                    <div class="template-actions">
+                        <button class="action-btn edit-btn" data-id="${template.id}">تعديل</button>
+                        <button class="action-btn use-btn" data-id="${template.id}">استخدام</button>
+                    </div>
+                `;
+                
+                grid.appendChild(templateCard);
+            });
+            
+            // إضافة معالجات الأحداث للأزرار
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const templateId = this.dataset.id;
+                    openTemplateEditor(templateId);
+                });
+            });
+            
+            document.querySelectorAll('.use-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const templateId = this.dataset.id;
+                    useTemplate(templateId);
+                });
+            });
+        }
+        
+        // إضافة معالجات الأحداث
+        function addEventListeners() {
+            // معالجة نقرات أزرار الفئات
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة الفئة النشطة من جميع الأزرار
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    
+                    // إضافة الفئة النشطة للزر المنقور
+                    this.classList.add('active');
+                    
+                    // تحديث الفئة الحالية وعرض القوالب
+                    currentCategory = this.dataset.category;
+                    let templates = JSON.parse(localStorage.getItem('templates')) || allTemplates;
+                    renderTemplates(templates, currentCategory);
+                });
+            });
+            
+            // معالج لإغلاق المودال
+            document.getElementById('closeTemplateModal').addEventListener('click', function() {
+                document.getElementById('templateModal').style.display = 'none';
+            });
+            
+            // معالج لحفظ القالب
+            document.getElementById('saveTemplate').addEventListener('click', saveTemplateChanges);
+        }
+        
+        // فتح محرر القالب
+        function openTemplateEditor(templateId) {
+            currentTemplateId = templateId;
+            
+            // استرجاع القالب من التخزين المحلي
+            const templates = JSON.parse(localStorage.getItem('templates')) || allTemplates;
+            const template = templates.find(t => t.id === templateId);
+            
+            if (!template) return;
+            
+            // تحديث عنوان المودال
+            document.getElementById('templateModalTitle').textContent = `تعديل: ${template.name}`;
+            
+            // تهيئة المحرر حسب نوع القالب
+            const editorContainer = document.getElementById('templateEditor');
+            editorContainer.innerHTML = '';
+            
+            switch (template.category) {
+                case 'certificates':
+                    renderCertificateEditor(editorContainer, template);
+                    break;
+                case 'wheel':
+                    renderWheelEditor(editorContainer, template);
+                    break;
+                case 'reports':
+                    renderReportEditor(editorContainer, template);
+                    break;
+                case 'letters':
+                    renderLetterEditor(editorContainer, template);
+                    break;
+            }
+            
+            // عرض المودال
+            document.getElementById('templateModal').style.display = 'flex';
+        }
+        
+        // إعداد محرر الشهادات
+        function renderCertificateEditor(container, template) {
+            container.innerHTML = `
+                <div class="editor-section">
+                    <h3>إعدادات الشهادة</h3>
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label class="control-label">عنوان الشهادة</label>
+                            <input type="text" id="title" class="control-input text-input" value="${template.content.title}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">لون الخلفية</label>
+                            <input type="color" id="bgColor" class="control-input color-picker" value="${template.content.bgColor}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">لون الإطار</label>
+                            <input type="color" id="borderColor" class="control-input color-picker" value="${template.content.borderColor}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">لون النص</label>
+                            <input type="color" id="textColor" class="control-input color-picker" value="${template.content.textColor}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="editor-section">
+                    <h3>محتوى الشهادة</h3>
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label class="control-label">عنوان الترويسة</label>
+                            <input type="text" id="headerText" class="control-input text-input" value="${template.content.headerText}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">نص الشهادة</label>
+                            <textarea id="bodyText" class="control-input text-input" rows="3">${template.content.bodyText}</textarea>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">اسم المستلم</label>
+                            <input type="text" id="recipientText" class="control-input text-input" value="${template.content.recipientText}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">النص السفلي</label>
+                            <input type="text" id="footerText" class="control-input text-input" value="${template.content.footerText}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">التوقيع</label>
+                            <input type="text" id="signature" class="control-input text-input" value="${template.content.signature}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-section">
+                    <h3>معاينة الشهادة</h3>
+                    <div class="certificate-preview" id="certificatePreview" style="
+                        background-color: ${template.content.bgColor};
+                        border: 5px solid ${template.content.borderColor};
+                        color: ${template.content.textColor};
+                        padding: 30px;
+                        text-align: center;
+                        position: relative;
+                    ">
+                        <h2 style="margin-bottom: 20px;">${template.content.headerText}</h2>
+                        <p style="margin-bottom: 15px; font-size: 16px;">${template.content.bodyText}</p>
+                        <h3 style="font-size: 24px; margin: 20px 0; color: ${template.content.borderColor};">${template.content.recipientText}</h3>
+                        <p style="margin-top: 30px;">${template.content.footerText}</p>
+                        <p style="margin-top: 40px; font-weight: bold;">${template.content.signature}</p>
+                    </div>
+                </div>
+            `;
+            
+            // إضافة معالجات أحداث للمعاينة المباشرة
+            const previewElements = [
+                { input: 'title', updateFunc: function(val) { /* تحديث عنوان القالب - لا يظهر في المعاينة */ } },
+                { input: 'bgColor', updateFunc: function(val) { document.getElementById('certificatePreview').style.backgroundColor = val; } },
+                { input: 'borderColor', updateFunc: function(val) { 
+                    document.getElementById('certificatePreview').style.border = `5px solid ${val}`;
+                    document.querySelector('#certificatePreview h3').style.color = val;
+                } },
+                { input: 'textColor', updateFunc: function(val) { document.getElementById('certificatePreview').style.color = val; } },
+                { input: 'headerText', updateFunc: function(val) { document.querySelector('#certificatePreview h2').textContent = val; } },
+                { input: 'bodyText', updateFunc: function(val) { document.querySelector('#certificatePreview p:nth-of-type(1)').textContent = val; } },
+                { input: 'recipientText', updateFunc: function(val) { document.querySelector('#certificatePreview h3').textContent = val; } },
+                { input: 'footerText', updateFunc: function(val) { document.querySelector('#certificatePreview p:nth-of-type(2)').textContent = val; } },
+                { input: 'signature', updateFunc: function(val) { document.querySelector('#certificatePreview p:nth-of-type(3)').textContent = val; } }
+            ];
+            
+            previewElements.forEach(el => {
+                document.getElementById(el.input).addEventListener('input', function() {
+                    el.updateFunc(this.value);
+                });
+            });
+        }
+        
+        // إعداد محرر عجلة الاختيار
+        function renderWheelEditor(container, template) {
+            // تحويل مصفوفة الألوان إلى نص
+            const colorsText = template.content.bgColors.join(', ');
+            
+            container.innerHTML = `
+                <div class="editor-section">
+                    <h3>إعدادات العجلة</h3>
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label class="control-label">عنوان العجلة</label>
+                            <input type="text" id="wheelTitle" class="control-input text-input" value="${template.content.title}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">ألوان العجلة (مفصولة بفاصلة)</label>
+                            <input type="text" id="wheelColors" class="control-input text-input" value="${colorsText}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">لون النص</label>
+                            <input type="color" id="wheelTextColor" class="control-input color-picker" value="${template.content.textColor}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">مدة الدوران (بالثواني)</label>
+                            <input type="number" id="spinTime" class="control-input" min="1" max="10" value="${template.content.spinTime}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">تشغيل الصوت</label>
+                            <select id="soundEnabled" class="control-input">
+                                <option value="true" ${template.content.soundEnabled ? 'selected' : ''}>نعم</option>
+                                <option value="false" ${!template.content.soundEnabled ? 'selected' : ''}>لا</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-section">
+                    <h3>معاينة العجلة</h3>
+                    <p class="text-center">سيتم ملء العجلة تلقائياً بأسماء طلاب الفصل المحدد عند الاستخدام</p>
+                    <div class="wheel-preview">
+                        <canvas id="wheelCanvas" class="wheel-canvas" width="400" height="400"></canvas>
+                    </div>
+                    <p style="text-align: center; margin-top: 15px; font-weight: bold;" id="wheelPreviewTitle">${template.content.title}</p>
+                </div>
+            `;
+            
+            // رسم العجلة
+            drawWheel(template.content.bgColors);
+            
+            // إضافة معالجات أحداث للمعاينة المباشرة
+            document.getElementById('wheelTitle').addEventListener('input', function() {
+                document.getElementById('wheelPreviewTitle').textContent = this.value;
+            });
+            
+            document.getElementById('wheelColors').addEventListener('input', function() {
+                const colors = this.value.split(',').map(c => c.trim());
+                drawWheel(colors);
+            });
+        }
+        
+        // رسم عجلة الاختيار
+        function drawWheel(colors) {
+            const canvas = document.getElementById('wheelCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // تنظيف الـ canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // رسم العجلة
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(centerX, centerY) - 5;
+            
+            // عدد الأقسام في العجلة - نستخدم 8 كمثال
+            const segments = 8;
+            
+            for (let i = 0; i < segments; i++) {
+                // حساب زوايا البداية والنهاية لكل قسم
+                const startAngle = (i / segments) * Math.PI * 2;
+                const endAngle = ((i + 1) / segments) * Math.PI * 2;
+                
+                // استخدام الألوان بالتناوب
+                const color = colors[i % colors.length];
+                
+                // رسم القسم
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                
+                // إضافة نص في وسط كل قسم (لأغراض العرض فقط)
+                const midAngle = (startAngle + endAngle) / 2;
+                const textRadius = radius * 0.7;
+                const x = centerX + textRadius * Math.cos(midAngle);
+                const y = centerY + textRadius * Math.sin(midAngle);
+                
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(midAngle + Math.PI/2);
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#fff';
+                ctx.font = '12px Tajawal';
+                ctx.fillText(`طالب ${i+1}`, 0, 0);
+                ctx.restore();
+            }
+            
+            // رسم دائرة مركزية
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 15, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+            ctx.stroke();
+        }
+        
+        // إعداد محرر التقارير
+        function renderReportEditor(container, template) {
+            container.innerHTML = `
+                <div class="editor-section">
+                    <h3>إعدادات التقرير</h3>
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label class="control-label">عنوان التقرير</label>
+                            <input type="text" id="reportTitle" class="control-input text-input" value="${template.content.title}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">لون الترويسة</label>
+                            <input type="color" id="headerColor" class="control-input color-picker" value="${template.content.headerColor}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">لون النص</label>
+                            <input type="color" id="reportTextColor" class="control-input color-picker" value="${template.content.textColor}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="editor-section">
+                    <h3>محتوى التقرير</h3>
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label class="control-label">عرض الحضور</label>
+                            <select id="showAttendance" class="control-input">
+                                <option value="true" ${template.content.showAttendance ? 'selected' : ''}>نعم</option>
+                                <option value="false" ${!template.content.showAttendance ? 'selected' : ''}>لا</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">عرض الدرجات</label>
+                            <select id="showGrades" class="control-input">
+                                <option value="true" ${template.content.showGrades ? 'selected' : ''}>نعم</option>
+                                <option value="false" ${!template.content.showGrades ? 'selected' : ''}>لا</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">عرض الأنشطة</label>
+                            <select id="showActivities" class="control-input">
+                                <option value="true" ${template.content.showActivities ? 'selected' : ''}>نعم</option>
+                                <option value="false" ${!template.content.showActivities ? 'selected' : ''}>لا</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">النص السفلي</label>
+                            <input type="text" id="reportFooterText" class="control-input text-input" value="${template.content.footerText}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-section">
+                    <h3>معاينة التقرير</h3>
+                    <div class="certificate-preview" id="reportPreview" style="padding: 20px;">
+                        <div style="background-color: ${template.content.headerColor}; color: white; padding: 15px; text-align: center; margin-bottom: 20px; border-radius: 8px;">
+                            <h2>${template.content.title}</h2>
+                        </div>
+                        
+                        ${template.content.showAttendance ? `
+                        <div style="margin-bottom: 15px;">
+                            <h4 style="color: ${template.content.headerColor};">الحضور والغياب</h4>
+                            <div style="background-color: #f9f9f9; border-radius: 8px; padding: 10px;">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr style="border-bottom: 1px solid #eee; font-weight: bold;">
+                                        <td style="padding: 8px;">حالة الحضور</td>
+                                        <td style="padding: 8px;">عدد الأيام</td>
+                                        <td style="padding: 8px;">النسبة المئوية</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px;">حضور</td>
+                                        <td style="padding: 8px;">25</td>
+                                        <td style="padding: 8px;">83%</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px;">غياب بعذر</td>
+                                        <td style="padding: 8px;">3</td>
+                                        <td style="padding: 8px;">10%</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px;">غياب</td>
+                                        <td style="padding: 8px;">2</td>
+                                        <td style="padding: 8px;">7%</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        ${template.content.showGrades ? `
+                        <div style="margin-bottom: 15px;">
+                            <h4 style="color: ${template.content.headerColor};">الدرجات</h4>
+                            <div style="background-color: #f9f9f9; border-radius: 8px; padding: 10px;">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr style="border-bottom: 1px solid #eee; font-weight: bold;">
+                                        <td style="padding: 8px;">المادة</td>
+                                        <td style="padding: 8px;">الدرجة</td>
+                                        <td style="padding: 8px;">التقدير</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px;">اللغة العربية</td>
+                                        <td style="padding: 8px;">87</td>
+                                        <td style="padding: 8px;">جيد جدًا</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px;">الرياضيات</td>
+                                        <td style="padding: 8px;">92</td>
+                                        <td style="padding: 8px;">ممتاز</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px;">العلوم</td>
+                                        <td style="padding: 8px;">85</td>
+                                        <td style="padding: 8px;">جيد جدًا</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        ${template.content.showActivities ? `
+                        <div style="margin-bottom: 15px;">
+                            <h4 style="color: ${template.content.headerColor};">الأنشطة والمشاركات</h4>
+                            <div style="background-color: #f9f9f9; border-radius: 8px; padding: 10px;">
+                                <ul style="padding-right: 20px; margin: 0;">
+                                    <li style="margin-bottom: 5px;">المشاركة في مسابقة الخط العربي</li>
+                                    <li style="margin-bottom: 5px;">عضو في فريق المدرسة للعلوم</li>
+                                    <li style="margin-bottom: 5px;">المشاركة في يوم النشاط المفتوح</li>
+                                </ul>
+                            </div>
+                        </div>
+                        ` : ''}
+                        
+                        <div style="margin-top: 30px; text-align: center; font-style: italic; color: #777;">
+                            ${template.content.footerText}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // إضافة معالجات أحداث للمعاينة المباشرة
+            const previewElements = [
+                { input: 'reportTitle', updateFunc: function(val) { document.querySelector('#reportPreview h2').textContent = val; } },
+                { input: 'headerColor', updateFunc: function(val) { 
+                    document.querySelector('#reportPreview div:first-child').style.backgroundColor = val;
+                    document.querySelectorAll('#reportPreview h4').forEach(el => el.style.color = val);
+                } },
+                { input: 'reportFooterText', updateFunc: function(val) { document.querySelector('#reportPreview div:last-child').textContent = val; } }
+            ];
+            
+            previewElements.forEach(el => {
+                document.getElementById(el.input).addEventListener('input', function() {
+                    el.updateFunc(this.value);
+                });
+            });
+        }
+        
+        // إعداد محرر الخطابات
+        function renderLetterEditor(container, template) {
+            container.innerHTML = `
+                <div class="editor-section">
+                    <h3>إعدادات الخطاب</h3>
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label class="control-label">عنوان الخطاب</label>
+                            <input type="text" id="letterTitle" class="control-input text-input" value="${template.content.title}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">إظهار الترويسة</label>
+                            <select id="letterHead" class="control-input">
+                                <option value="true" ${template.content.letterHead ? 'selected' : ''}>نعم</option>
+                                <option value="false" ${!template.content.letterHead ? 'selected' : ''}>لا</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">إظهار التاريخ</label>
+                            <select id="showDate" class="control-input">
+                                <option value="true" ${template.content.showDate ? 'selected' : ''}>نعم</option>
+                                <option value="false" ${!template.content.showDate ? 'selected' : ''}>لا</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">إظهار الشعار</label>
+                            <select id="showLogo" class="control-input">
+                                <option value="true" ${template.content.showLogo ? 'selected' : ''}>نعم</option>
+                                <option value="false" ${!template.content.showLogo ? 'selected' : ''}>لا</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="editor-section">
+                    <h3>محتوى الخطاب</h3>
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label class="control-label">نص الترويسة</label>
+                            <input type="text" id="headerText" class="control-input text-input" value="${template.content.headerText}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">نص الخطاب</label>
+                            <textarea id="bodyText" class="control-input text-input" rows="4">${template.content.bodyText}</textarea>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">النص الختامي</label>
+                            <input type="text" id="letterFooterText" class="control-input text-input" value="${template.content.footerText}">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">التوقيع</label>
+                            <input type="text" id="letterSignature" class="control-input text-input" value="${template.content.signature}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-section">
+                    <h3>معاينة الخطاب</h3>
+                    <div class="letter-preview" id="letterPreview" style="padding: 20px;">
+                        ${template.content.letterHead ? `
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+                            ${template.content.showLogo ? `
+                            <div style="width: 80px; height: 80px; background-color: #f1f1f1; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #777;">
+                                شعار المدرسة
+                            </div>
+                            ` : ''}
+                            <div style="text-align: center; flex-grow: 1;">
+                                <h3 style="margin-bottom: 5px; color: #0a977a;">المملكة العربية السعودية</h3>
+                                <p style="margin: 0;">وزارة التعليم - إدارة التعليم بمنطقة ...</p>
+                                <p style="margin: 0;">مدرسة ...</p>
+                            </div>
+                            ${template.content.showDate ? `
+                            <div style="text-align: left; min-width: 120px;">
+                                <p style="margin: 0; font-size: 14px;">التاريخ: ${new Date().toLocaleDateString('ar-SA')}</p>
+                                <p style="margin: 0; font-size: 14px;">الرقم: ...</p>
+                            </div>
+                            ` : ''}
+                        </div>
+                        ` : ''}
+                        
+                        <div style="text-align: center; margin-bottom: 30px;">
+                            <h2 style="color: #0a977a;">${template.content.title}</h2>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <p style="font-weight: bold; margin-bottom: 15px;">${template.content.headerText}</p>
+                            <p style="line-height: 1.8; text-align: justify;">${template.content.bodyText}</p>
+                        </div>
+                        
+                        <div style="margin-top: 40px; padding-top: 20px;">
+                            <p style="margin-bottom: 30px;">${template.content.footerText}</p>
+                            <p style="text-align: left; font-weight: bold; margin-bottom: 5px;">${template.content.signature}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // إضافة معالجات أحداث للمعاينة المباشرة
+            const previewElements = [
+                { input: 'letterTitle', updateFunc: function(val) { document.querySelector('#letterPreview h2').textContent = val; } },
+                { input: 'headerText', updateFunc: function(val) { document.querySelector('#letterPreview div:nth-of-type(3) p:first-child').textContent = val; } },
+                { input: 'bodyText', updateFunc: function(val) { document.querySelector('#letterPreview div:nth-of-type(3) p:nth-of-type(2)').textContent = val; } },
+                { input: 'letterFooterText', updateFunc: function(val) { document.querySelector('#letterPreview div:nth-of-type(4) p:first-child').textContent = val; } },
+                { input: 'letterSignature', updateFunc: function(val) { document.querySelector('#letterPreview div:nth-of-type(4) p:nth-of-type(2)').textContent = val; } }
+            ];
+            
+            previewElements.forEach(el => {
+                document.getElementById(el.input).addEventListener('input', function() {
+                    el.updateFunc(this.value);
+                });
+            });
+        }
+        
+        // حفظ تغييرات القالب
+        function saveTemplateChanges() {
+            if (!currentTemplateId) return;
+            
+            // استرجاع القوالب من التخزين المحلي
+            const templates = JSON.parse(localStorage.getItem('templates')) || allTemplates;
+            const templateIndex = templates.findIndex(t => t.id === currentTemplateId);
+            
+            if (templateIndex === -1) return;
+            
+            const template = templates[templateIndex];
+            
+            // تحديث بيانات القالب حسب نوع القالب
+            switch (template.category) {
+                case 'certificates':
+                    saveCertificateTemplate(template);
+                    break;
+                case 'wheel':
+                    saveWheelTemplate(template);
+                    break;
+                case 'reports':
+                    saveReportTemplate(template);
+                    break;
+                case 'letters':
+                    saveLetterTemplate(template);
+                    break;
+            }
+            
+            // حفظ القالب المحدث في التخزين المحلي
+            templates[templateIndex] = template;
+            localStorage.setItem('templates', JSON.stringify(templates));
+            
+            // إغلاق المودال وتحديث القوالب
+            document.getElementById('templateModal').style.display = 'none';
+            renderTemplates(templates, currentCategory);
+            
+            alert('تم حفظ التغييرات بنجاح');
+        }
+        
+        // حفظ تغييرات قالب الشهادة
+        function saveCertificateTemplate(template) {
+            template.content.title = document.getElementById('title').value;
+            template.content.bgColor = document.getElementById('bgColor').value;
+            template.content.borderColor = document.getElementById('borderColor').value;
+            template.content.textColor = document.getElementById('textColor').value;
+            template.content.headerText = document.getElementById('headerText').value;
+            template.content.bodyText = document.getElementById('bodyText').value;
+            template.content.recipientText = document.getElementById('recipientText').value;
+            template.content.footerText = document.getElementById('footerText').value;
+            template.content.signature = document.getElementById('signature').value;
+        }
+        
+        // حفظ تغييرات قالب العجلة
+        function saveWheelTemplate(template) {
+            template.content.title = document.getElementById('wheelTitle').value;
+            template.content.bgColors = document.getElementById('wheelColors').value.split(',').map(c => c.trim());
+            template.content.textColor = document.getElementById('wheelTextColor').value;
+            template.content.spinTime = parseInt(document.getElementById('spinTime').value) || 5;
+            template.content.soundEnabled = document.getElementById('soundEnabled').value === 'true';
+        }
+        
+        // حفظ تغييرات قالب التقرير
+        function saveReportTemplate(template) {
+            template.content.title = document.getElementById('reportTitle').value;
+            template.content.headerColor = document.getElementById('headerColor').value;
+            template.content.textColor = document.getElementById('reportTextColor').value;
+            template.content.showAttendance = document.getElementById('showAttendance').value === 'true';
+            template.content.showGrades = document.getElementById('showGrades').value === 'true';
+            template.content.showActivities = document.getElementById('showActivities').value === 'true';
+            template.content.footerText = document.getElementById('reportFooterText').value;
+        }
+        
+        // حفظ تغييرات قالب الخطاب
+        function saveLetterTemplate(template) {
+            template.content.title = document.getElementById('letterTitle').value;
+            template.content.letterHead = document.getElementById('letterHead').value === 'true';
+            template.content.showDate = document.getElementById('showDate').value === 'true';
+            template.content.showLogo = document.getElementById('showLogo').value === 'true';
+            template.content.headerText = document.getElementById('headerText').value;
+            template.content.bodyText = document.getElementById('bodyText').value;
+            template.content.footerText = document.getElementById('letterFooterText').value;
+            template.content.signature = document.getElementById('letterSignature').value;
+        }
+        
+        // استخدام القالب
+        function useTemplate(templateId) {
+            const templates = JSON.parse(localStorage.getItem('templates')) || allTemplates;
+            const template = templates.find(t => t.id === templateId);
+            
+            if (!template) return;
+            
+            // تنفيذ إجراء مختلف حسب نوع القالب
+            switch (template.category) {
+                case 'certificates':
+                    useCertificateTemplate(template);
+                    break;
+                case 'wheel':
+                    useWheelTemplate(template);
+                    break;
+                case 'reports':
+                    useReportTemplate(template);
+                    break;
+                case 'letters':
+                    useLetterTemplate(template);
+                    break;
+            }
+        }
+        
+        // استخدام قالب الشهادة
+        function useCertificateTemplate(template) {
+            // تحويل المستخدم إلى صفحة استخدام القالب مع معرف القالب
+            window.location.href = `certificate-generator.html?template=${template.id}`;
+        }
+        
+        // استخدام قالب العجلة
+        function useWheelTemplate(template) {
+            // تحويل المستخدم إلى صفحة استخدام العجلة مع معرف القالب
+            window.location.href = `wheel-generator.html?template=${template.id}`;
+        }
+        
+        // استخدام قالب التقرير
+        function useReportTemplate(template) {
+            // تحويل المستخدم إلى صفحة استخدام التقرير مع معرف القالب
+            window.location.href = `report-generator.html?template=${template.id}`;
+        }
+        
+        // استخدام قالب الخطاب
+        function useLetterTemplate(template) {
+            // تحويل المستخدم إلى صفحة استخدام الخطاب مع معرف القالب
+            window.location.href = `letter-generator.html?template=${template.id}`;
+        }
+        
+    </script>
+</body>
+</html>

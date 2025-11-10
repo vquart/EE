@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفصول - نظام إدارة التعليم</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #0a977a;
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --border-radius: 12px;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        .search-input {
+            padding: 12px 40px 12px 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            width: 100%;
+            font-size: 14px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 13px;
+            color: #777;
+        }
+        
+        .export-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .export-btn {
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            transition: all 0.2s;
+        }
+        
+        .export-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .add-btn {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(10, 151, 122, 0.3);
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            z-index: 10;
+        }
+        
+        .add-btn:hover {
+            background-color: #077a61;
+        }
+        
+        .class-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .class-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+        
+        .class-info {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .nav-container {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            z-index: 20;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #777;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        /* تنسيق المودال */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            display: none;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .form-control {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #077a61;
+        }
+        
+        /* تنسيق صفحة الكشف */
+        .student-list {
+            margin-top: 20px;
+        }
+        
+        .student-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .delete-student {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            color: #ff5555;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .student-name {
+            font-weight: 500;
+            font-size: 16px;
+        }
+        
+        .student-grades {
+            display: flex;
+            margin-top: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .grade-item {
+            min-width: 100px;
+            margin-left: 15px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .grade-label {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        
+        .grade-value {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 5px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .save-changes {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .save-changes:hover {
+            background-color: #077a61;
+        }
+        
+        /* للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-container {
+                width: 100%;
+            }
+            
+            .student-grades {
+                padding-bottom: 15px;
+            }
+            
+            .grade-item {
+                min-width: 85px;
+                margin-left: 10px;
+            }
+            
+            .grade-value {
+                font-size: 14px;
+                padding: 4px;
+            }
+            
+            .export-options {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .export-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="classesList">
+            <div class="header">
+                <h1>الفصول الدراسية</h1>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchClass" placeholder="ابحث عن فصل...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+            <div id="classes-container">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </div>
+        
+        <div id="classDetails" style="display: none;">
+            <div class="header">
+                <h1 id="className"></h1>
+                <button id="backToClasses" class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-arrow-right"></i> الرجوع
+                </button>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchStudent" placeholder="ابحث عن طالب...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="export-options">
+                <button class="export-btn" id="printBtn">
+                    <i class="fas fa-print"></i> طباعة
+                </button>
+                <button class="export-btn" id="excelBtn">
+                    <i class="fas fa-file-excel"></i> تصدير Excel
+                </button>
+                <button class="export-btn" id="pdfBtn">
+                    <i class="fas fa-file-pdf"></i> تصدير PDF
+                </button>
+            </div>
+            
+            <div class="student-list">
+                <div id="students-container">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+                
+                <button id="addStudent" class="btn-primary">
+                    <i class="fas fa-plus"></i> إضافة طالب
+                </button>
+                
+                <button id="saveChanges" class="save-changes">
+                    حفظ التعديلات
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <button class="add-btn" id="addClassBtn">+</button>
+    
+    <!-- شريط التنقل -->
+    <div class="nav-container">
+        <a href="classes.html" class="nav-item active">
+            <i class="fas fa-users"></i>
+            الفصول
+        </a>
+        <a href="preparation.html" class="nav-item">
+            <i class="fas fa-book"></i>
+            التحضير
+        </a>
+        <a href="evidence.html" class="nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            الشواهد
+        </a>
+        <a href="ai.html" class="nav-item">
+            <i class="fas fa-robot"></i>
+            الذكاء الاصطناعي
+        </a>
+        <a href="settings.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+            الإعدادات
+        </a>
+    </div>
+    
+    <!-- مودال إضافة فصل -->
+    <div class="modal-overlay" id="addClassModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeClassModal">&times;</button>
+            <div class="modal-header">
+                <h2>إنشاء فصل جديد</h2>
+            </div>
+            <form id="addClass">
+                <div class="form-group">
+                    <label class="form-label">اسم الفصل</label>
+                    <input type="text" id="newClassName" class="form-control" required placeholder="مثال: الصف الثالث (أ)">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">المرحلة الدراسية</label>
+                    <select id="gradeLevel" class="form-control" required>
+                        <option value="">اختر المرحلة</option>
+                        <option value="أول ابتدائي">أول ابتدائي</option>
+                        <option value="ثاني ابتدائي">ثاني ابتدائي</option>
+                        <option value="ثالث ابتدائي">ثالث ابتدائي</option>
+                        <option value="رابع ابتدائي">رابع ابتدائي</option>
+                        <option value="خامس ابتدائي">خامس ابتدائي</option>
+                        <option value="سادس ابتدائي">سادس ابتدائي</option>
+                        <option value="أول متوسط">أول متوسط</option>
+                        <option value="ثاني متوسط">ثاني متوسط</option>
+                        <option value="ثالث متوسط">ثالث متوسط</option>
+                        <option value="أول ثانوي">أول ثانوي</option>
+                        <option value="ثاني ثانوي">ثاني ثانوي</option>
+                        <option value="ثالث ثانوي">ثالث ثانوي</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">إنشاء الفصل</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- مودال إضافة طالب -->
+    <div class="modal-overlay" id="addStudentModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeStudentModal">&times;</button>
+            <div class="modal-header">
+                <h2>إضافة طالب جديد</h2>
+            </div>
+            <form id="addStudentForm">
+                <div class="form-group">
+                    <label class="form-label">اسم الطالب</label>
+                    <input type="text" id="newStudentName" class="form-control" required placeholder="أدخل اسم الطالب">
+                </div>
+                <button type="submit" class="btn-primary">إضافة الطالب</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        // البيانات الافتراضية للفصول
+        let classes = JSON.parse(localStorage.getItem('classes')) || [];
+        let currentClass = null;
+        let filteredStudents = [];
+        
+        // عرض الفصول الموجودة
+        function renderClasses() {
+            const classesContainer = document.getElementById('classes-container');
+            classesContainer.innerHTML = '';
+            
+            if (classes.length === 0) {
+                classesContainer.innerHTML = '<p class="text-center text-muted">لا توجد فصول حالياً. اضغط على + لإضافة فصل جديد.</p>';
+                return;
+            }
+            
+            classes.forEach((cls, index) => {
+                const classCard = document.createElement('div');
+                classCard.className = 'class-card';
+                classCard.innerHTML = `
+                    <div class="class-name">${cls.name}</div>
+                    <div class="class-info">
+                        <span>${cls.level}</span>
+                        <span>${cls.students.length} طالب</span>
+                    </div>
+                `;
+                classCard.addEventListener('click', () => {
+                    showClassDetails(index);
+                });
+                classesContainer.appendChild(classCard);
+            });
+        }
+        
+        // عرض تفاصيل الفصل والطلاب
+        function showClassDetails(classIndex) {
+            currentClass = classIndex;
+            const cls = classes[classIndex];
+            
+            document.getElementById('classesList').style.display = 'none';
+            document.getElementById('classDetails').style.display = 'block';
+            document.getElementById('className').textContent = cls.name;
+            
+            // إعادة تعيين البحث
+            document.getElementById('searchStudent').value = '';
+            filteredStudents = [...cls.students];
+            
+            renderStudents();
+        }
+        
+        // عرض الطلاب في الفصل
+        function renderStudents() {
+            const studentsContainer = document.getElementById('students-container');
+            studentsContainer.innerHTML = '';
+            
+            if (filteredStudents.length === 0) {
+                studentsContainer.innerHTML = '<p class="text-center text-muted">لا يوجد طلاب مطابقين لبحثك.</p>';
+                return;
+            }
+            
+            filteredStudents.forEach((student, index) => {
+                const studentIndex = classes[currentClass].students.indexOf(student);
+                
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student-card';
+                studentCard.innerHTML = `
+                    <button class="delete-student" data-index="${studentIndex}">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <div class="student-info">
+                        <div class="student-name">${student.name}</div>
+                    </div>
+                    <div class="student-grades">
+                        <div class="grade-item">
+                            <div class="grade-label">الواجبات</div>
+                            <input type="number" class="grade-value homework" data-index="${studentIndex}" value="${student.grades.homework}" min="0" max="10">
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-label">الأنشطة</div>
+                            <input type="number" class="grade-value activities" data-index="${studentIndex}" value="${student.grades.activities}" min="0" max="10">
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-label">الاختبار الشهري</div>
+                            <input type="number" class="grade-value exam" data-index="${studentIndex}" value="${student.grades.exam}" min="0" max="30">
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-label">البحوث</div>
+                            <input type="number" class="grade-value research" data-index="${studentIndex}" value="${student.grades.research}" min="0" max="10">
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-label">المشاركة</div>
+                            <input type="number" class="grade-value participation" data-index="${studentIndex}" value="${student.grades.participation}" min="0" max="10">
+                        </div>
+                        <div class="grade-item">
+                            <div class="grade-label">المجموع</div>
+                            <div class="grade-value total">${calculateTotal(student.grades)}</div>
+                        </div>
+                    </div>
+                `;
+                studentsContainer.appendChild(studentCard);
+            });
+            
+            // إضافة حدث لأزرار حذف الطلاب
+            document.querySelectorAll('.delete-student').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const studentIndex = parseInt(button.getAttribute('data-index'));
+                    classes[currentClass].students.splice(studentIndex, 1);
+                    
+                    // تحديث القائمة المفلترة
+                    filteredStudents = [...classes[currentClass].students];
+                    applyStudentFilter(document.getElementById('searchStudent').value);
+                    
+                    renderStudents();
+                });
+            });
+            
+            // إضافة حدث لتحديث المجموع عند تغيير الدرجات
+            document.querySelectorAll('.grade-value').forEach(input => {
+                if (!input.classList.contains('total')) {
+                    input.addEventListener('input', function() {
+                        const studentIndex = parseInt(this.getAttribute('data-index'));
+                        updateTotal(studentIndex);
+                    });
+                }
+            });
+        }
+        
+        // تحديث المجموع لطالب معين
+        function updateTotal(studentIndex) {
+            const student = classes[currentClass].students[studentIndex];
+            
+            // الحصول على القيم الحالية من الحقول
+            const homeworkInputs = document.querySelectorAll(`.grade-value.homework[data-index="${studentIndex}"]`);
+            const activitiesInputs = document.querySelectorAll(`.grade-value.activities[data-index="${studentIndex}"]`);
+            const examInputs = document.querySelectorAll(`.grade-value.exam[data-index="${studentIndex}"]`);
+            const researchInputs = document.querySelectorAll(`.grade-value.research[data-index="${studentIndex}"]`);
+            const participationInputs = document.querySelectorAll(`.grade-value.participation[data-index="${studentIndex}"]`);
+            
+            if (homeworkInputs.length > 0) {
+                const homework = parseInt(homeworkInputs[0].value) || 0;
+                const activities = parseInt(activitiesInputs[0].value) || 0;
+                const exam = parseInt(examInputs[0].value) || 0;
+                const research = parseInt(researchInputs[0].value) || 0;
+                const participation = parseInt(participationInputs[0].value) || 0;
+                
+                // تحديث البيانات في الذاكرة
+                student.grades = {
+                    homework,
+                    activities,
+                    exam,
+                    research,
+                    participation
+                };
+                
+                // تحديث مجموع الطالب المعروض
+                const total = calculateTotal(student.grades);
+                const totalElements = document.querySelectorAll(`.student-card:has(.grade-value[data-index="${studentIndex}"]) .total`);
+                
+                if (totalElements.length > 0) {
+                    totalElements.forEach(el => {
+                        el.textContent = total;
+                    });
+                }
+            }
+        }
+        
+        // حساب المجموع الكلي للدرجات
+        function calculateTotal(grades) {
+            return grades.homework + grades.activities + grades.exam + grades.research + grades.participation;
+        }
+        
+        // البحث عن فصل
+        document.getElementById('searchClass').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            const classesContainer = document.getElementById('classes-container');
+            classesContainer.innerHTML = '';
+            
+            const filteredClasses = classes.filter(cls => 
+                cls.name.toLowerCase().includes(searchTerm) || 
+                cls.level.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredClasses.length === 0) {
+                classesContainer.innerHTML = '<p class="text-center text-muted">لا توجد فصول مطابقة لبحثك.</p>';
+                return;
+            }
+            
+            filteredClasses.forEach((cls, index) => {
+                const originalIndex = classes.findIndex(c => c.name === cls.name && c.level === cls.level);
+                
+                const classCard = document.createElement('div');
+                classCard.className = 'class-card';
+                classCard.innerHTML = `
+                    <div class="class-name">${cls.name}</div>
+                    <div class="class-info">
+                        <span>${cls.level}</span>
+                        <span>${cls.students.length} طالب</span>
+                    </div>
+                `;
+                classCard.addEventListener('click', () => {
+                    showClassDetails(originalIndex);
+                });
+                classesContainer.appendChild(classCard);
+            });
+        });
+        
+        // البحث عن طالب
+        document.getElementById('searchStudent').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            applyStudentFilter(searchTerm);
+            renderStudents();
+        });
+        
+        // تطبيق فلتر البحث على الطلاب
+        function applyStudentFilter(searchTerm) {
+            if (!searchTerm) {
+                filteredStudents = [...classes[currentClass].students];
+                return;
+            }
+            
+            filteredStudents = classes[currentClass].students.filter(student => 
+                student.name.toLowerCase().includes(searchTerm)
+            );
+        }
+        
+        // فتح مودال إضافة فصل
+        document.getElementById('addClassBtn').addEventListener('click', () => {
+            document.getElementById('addClassModal').style.display = 'flex';
+        });
+        
+        // إغلاق مودال إضافة فصل
+        document.getElementById('closeClassModal').addEventListener('click', () => {
+            document.getElementById('addClassModal').style.display = 'none';
+        });
+        
+        // إضافة فصل جديد
+        document.getElementById('addClass').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('newClassName').value;
+            const level = document.getElementById('gradeLevel').value;
+            
+            classes.push({
+                name,
+                level,
+                students: [
+                    {
+                        name: "أحمد محمد",
+                        grades: { homework: 8, activities: 7, exam: 25, research: 9, participation: 8 }
+                    },
+                    {
+                        name: "سارة أحمد",
+                        grades: { homework: 9, activities: 8, exam: 27, research: 10, participation: 9 }
+                    },
+                    {
+                        name: "محمد خالد",
+                        grades: { homework: 7, activities: 9, exam: 23, research: 8, participation: 7 }
+                    }
+                ]
+            });
+            
+            localStorage.setItem('classes', JSON.stringify(classes));
+            renderClasses();
+            document.getElementById('addClassModal').style.display = 'none';
+            document.getElementById('addClass').reset();
+        });
+        
+        // العودة إلى قائمة الفصول
+        document.getElementById('backToClasses').addEventListener('click', () => {
+            document.getElementById('classesList').style.display = 'block';
+            document.getElementById('classDetails').style.display = 'none';
+            currentClass = null;
+        });
+        
+        // فتح مودال إضافة طالب
+        document.getElementById('addStudent').addEventListener('click', () => {
+            document.getElementById('addStudentModal').style.display = 'flex';
+        });
+        
+        // إغلاق مودال إضافة طالب
+        document.getElementById('closeStudentModal').addEventListener('click', () => {
+            document.getElementById('addStudentModal').style.display = 'none';
+        });
+        
+        // إضافة طالب جديد
+        document.getElementById('addStudentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('newStudentName').value;
+            
+            classes[currentClass].students.push({
+                name,
+                grades: { homework: 0, activities: 0, exam: 0, research: 0, participation: 0 }
+            });
+            
+            // تحديث القائمة المفلترة
+            filteredStudents = [...classes[currentClass].students];
+            applyStudentFilter(document.getElementById('searchStudent').value);
+            
+            renderStudents();
+            document.getElementById('addStudentModal').style.display = 'none';
+            document.getElementById('addStudentForm').reset();
+        });
+        
+        // حفظ التعديلات
+        document.getElementById('saveChanges').addEventListener('click', () => {
+            localStorage.setItem('classes', JSON.stringify(classes));
+            alert('تم حفظ التعديلات بنجاح');
+        });
+        
+        // طباعة الصفحة
+        document.getElementById('printBtn').addEventListener('click', () => {
+            const className = classes[currentClass].name;
+            const printWindow = window.open('', '_blank');
+            
+            let printContent = `
+                <!DOCTYPE html>
+                <html lang="ar" dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>كشف درجات - ${className}</title>
+                    <style>
+                        @media print {
+                            body {
+                                font-family: 'Tajawal', sans-serif;
+                                padding: 20px;
+                            }
+                            table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 20px;
+                            }
+                            th, td {
+                                border: 1px solid #ddd;
+                                padding: 8px;
+                                text-align: center;
+                            }
+                            th {
+                                background-color: #f2f2f2;
+                            }
+                            .header {
+                                text-align: center;
+                                margin-bottom: 20px;
+                            }
+                            .print-date {
+                                text-align: left;
+                                margin-bottom: 20px;
+                                font-size: 12px;
+                                color: #777;
+                            }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>كشف درجات - ${className}</h1>
+                        <p>${classes[currentClass].level}</p>
+                    </div>
+                    <div class="print-date">
+                        تاريخ الطباعة: ${new Date().toLocaleDateString('ar-SA')}
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>م</th>
+                                <th>اسم الطالب</th>
+                                <th>الواجبات</th>
+                                <th>الأنشطة</th>
+                                <th>الاختبار الشهري</th>
+                                <th>البحوث</th>
+                                <th>المشاركة</th>
+                                <th>المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            classes[currentClass].students.forEach((student, index) => {
+                const total = calculateTotal(student.grades);
+                
+                printContent += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${student.name}</td>
+                        <td>${student.grades.homework}</td>
+                        <td>${student.grades.activities}</td>
+                        <td>${student.grades.exam}</td>
+                        <td>${student.grades.research}</td>
+                        <td>${student.grades.participation}</td>
+                        <td>${total}</td>
+                    </tr>
+                `;
+            });
+            
+            printContent += `
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+            
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.onload = function() {
+                printWindow.print();
+            };
+        });
+        
+        // تصدير إكسل
+        document.getElementById('excelBtn').addEventListener('click', () => {
+            const className = classes[currentClass].name;
+            const students = classes[currentClass].students;
+            
+            // إنشاء مصفوفة لبيانات الإكسل
+            const excelData = [
+                ['م', 'اسم الطالب', 'الواجبات', 'الأنشطة', 'الاختبار الشهري', 'البحوث', 'المشاركة', 'المجموع']
+            ];
+            
+            students.forEach((student, index) => {
+                const total = calculateTotal(student.grades);
+                excelData.push([
+                    index + 1,
+                    student.name,
+                    student.grades.homework,
+                    student.grades.activities,
+                    student.grades.exam,
+                    student.grades.research,
+                    student.grades.participation,
+                    total
+                ]);
+            });
+            
+            // إنشاء مصنف إكسل
+            const workbook = XLSX.utils.book_new();
+            const worksheet = XLSX.utils.aoa_to_sheet(excelData);
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'كشف درجات');
+            
+            // تصدير الملف
+            XLSX.writeFile(workbook, `كشف درجات - ${className}.xlsx`);
+        });
+        
+        // تصدير PDF
+        document.getElementById('pdfBtn').addEventListener('click', () => {
+            const className = classes[currentClass].name;
+            const { jsPDF } = window.jspdf;
+            
+            const doc = new jsPDF({
+                orientation: 'landscape',
+                unit: 'mm',
+                format: 'a4',
+            });
+            
+            // ضبط الكتابة من اليمين لليسار
+            doc.setR2L(true);
+            
+            // العنوان
+            doc.setFontSize(18);
+            doc.text(`كشف درجات - ${className}`, 150, 20, 'center');
+            doc.setFontSize(14);
+            doc.text(classes[currentClass].level, 150, 30, 'center');
+            
+            // تاريخ الطباعة
+            doc.setFontSize(10);
+            doc.text(`تاريخ التصدير: ${new Date().toLocaleDateString('ar-SA')}`, 280, 20, 'right');
+            
+            // جدول البيانات
+            const headers = ['المجموع', 'المشاركة', 'البحوث', 'الاختبار الشهري', 'الأنشطة', 'الواجبات', 'اسم الطالب', 'م'];
+            const students = classes[currentClass].students;
+            const data = [];
+            
+            students.forEach((student, index) => {
+                const total = calculateTotal(student.grades);
+                data.push([
+                    total.toString(),
+                    student.grades.participation.toString(),
+                    student.grades.research.toString(),
+                    student.grades.exam.toString(),
+                    student.grades.activities.toString(),
+                    student.grades.homework.toString(),
+                    student.name,
+                    (index + 1).toString()
+                ]);
+            });
+            
+            // إنشاء الجدول
+            doc.autoTable({
+                head: [headers],
+                body: data,
+                startY: 40,
+                theme: 'grid',
+                styles: {
+                    font: 'courier',
+                    fontSize: 10,
+                    halign: 'center'
+                },
+                headStyles: {
+                    fillColor: [10, 151, 122],
+                    textColor: [255, 255, 255],
+                    halign: 'center'
+                },
+                alternateRowStyles: {
+                    fillColor: [240, 240, 240]
+                }
+            });
+            
+            doc.save(`كشف درجات - ${className}.pdf`);
+        });
+        
+        // عند تحميل الصفحة
+        window.onload = function() {
+            renderClasses();
+            
+            // إغلاق المودال عند النقر خارجه
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) {
+                    e.target.style.display = 'none';
+                }
+            });
+        };
+        // التحقق من التغييرات غير المحفوظة
+let hasUnsavedChanges = false;
+
+// إضافة حدث للتحقق من التغييرات عند محاولة مغادرة الصفحة
+window.addEventListener('beforeunload', function(e) {
+    if (hasUnsavedChanges) {
+        const message = 'لديك تغييرات غير محفوظة. هل ترغب في مغادرة الصفحة؟';
+        e.returnValue = message;
+        return message;
+    }
+});
+
+// إضافة حدث للتحقق من التغييرات عند النقر على أزرار التنقل
+document.querySelectorAll('.nav-item').forEach(navItem => {
+    navItem.addEventListener('click', function(e) {
+        if (hasUnsavedChanges) {
+            e.preventDefault();
+            if (confirm('لديك تغييرات غير محفوظة. هل تريد حفظها قبل المغادرة؟')) {
+                document.getElementById('saveChanges').click();
+                setTimeout(() => {
+                    window.location.href = this.getAttribute('href');
+                }, 500);
+            } else {
+                hasUnsavedChanges = false;
+                window.location.href = this.getAttribute('href');
+            }
+        }
+    });
+});
+
+// تحديث حالة التغييرات عند إدخال أي بيانات جديدة
+document.addEventListener('change', function(e) {
+    if (e.target.matches('.grade-value') || e.target.matches('.status-select')) {
+        hasUnsavedChanges = true;
+    }
+});
+
+// عند حفظ التغييرات
+document.getElementById('saveChanges').addEventListener('click', function() {
+    localStorage.setItem('classes', JSON.stringify(classes));
+    hasUnsavedChanges = false;
+    alert('تم حفظ التعديلات بنجاح');
+});
+
+// عند إضافة طالب جديد
+document.getElementById('addStudentForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('newStudentName').value;
+    
+    classes[currentClass].students.push({
+        name,
+        grades: { homework: 0, activities: 0, exam: 0, research: 0, participation: 0 }
+    });
+    
+    // تحديث القائمة المفلترة
+    filteredStudents = [...classes[currentClass].students];
+    applyStudentFilter(document.getElementById('searchStudent').value);
+    
+    renderStudents();
+    document.getElementById('addStudentModal').style.display = 'none';
+    document.getElementById('addStudentForm').reset();
+    
+    hasUnsavedChanges = true;
+});
+
+    </script>
+</body>
+</html>

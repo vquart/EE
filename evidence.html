@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشواهد - نظام إدارة التعليم</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #0a977a;
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --border-radius: 12px;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        .search-input {
+            padding: 12px 40px 12px 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            width: 100%;
+            font-size: 14px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 13px;
+            color: #777;
+        }
+        
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .evidence-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .evidence-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .evidence-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary-color);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+        
+        .evidence-icon {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .evidence-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: var(--text-color);
+        }
+        
+        .evidence-count {
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .nav-container {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            z-index: 50;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #777;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        /* تنسيق صفحة عرض الشواهد */
+        .evidence-list {
+            display: none;
+        }
+        
+        .evidence-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-color);
+            background: #f1f1f1;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #e0e0e0;
+        }
+        
+        .add-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .add-btn:hover {
+            background-color: #077a61;
+            transform: translateY(-2px);
+        }
+        
+        .evidence-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .evidence-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .evidence-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .evidence-date {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .evidence-item-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: var(--primary-color);
+        }
+        
+        .evidence-desc {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .evidence-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .edit-btn, .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.3s;
+            padding: 5px;
+        }
+        
+        .edit-btn {
+            color: var(--primary-color);
+        }
+        
+        .delete-btn {
+            color: #ff5555;
+        }
+        
+        .edit-btn:hover, .delete-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .no-items {
+            text-align: center;
+            padding: 50px 0;
+            color: #777;
+        }
+        
+        .no-items i {
+            font-size: 48px;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+        
+        /* تنسيق ووردل إضافة وتحرير الشاهد */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            display: none;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .form-control {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #077a61;
+        }
+        
+        .btn-secondary {
+            background-color: #f1f1f1;
+            color: var(--text-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .steps-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            background: #ddd;
+            border-radius: 50%;
+            margin: 0 5px;
+        }
+        
+        .step-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.3);
+        }
+        
+        .upload-container {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-container:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .upload-icon {
+            font-size: 36px;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+        
+        .upload-text {
+            color: #777;
+            margin-bottom: 10px;
+        }
+        
+        .uploaded-files {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .file-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            background-color: #f1f1f1;
+        }
+        
+        .file-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-file {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 85, 85, 0.8);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            cursor: pointer;
+        }
+        
+        .file-icon {
+            font-size: 24px;
+            color: #777;
+        }
+        
+        .file-name {
+            font-size: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-top: 5px;
+        }
+        
+        .preview-container {
+            margin-top: 20px;
+        }
+        
+        .preview-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+        }
+        
+        .preview-label {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .preview-content {
+            color: #555;
+        }
+        
+        .preview-files {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        /* للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .evidence-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .evidence-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px 15px;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- صفحة قائمة أنواع الشواهد -->
+        <div id="evidenceCategories">
+            <div class="header">
+                <h1>الشواهد</h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchEvidence" placeholder="ابحث عن شاهد...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="evidence-grid">
+                <div class="evidence-card" data-category="professional-duties">
+                    <div class="evidence-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="evidence-title">أداء الواجبات الوظيفية</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="professional-community">
+                    <div class="evidence-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="evidence-title">التفاعل مع المجتمع المهني</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="parents-interaction">
+                    <div class="evidence-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="evidence-title">التفاعل مع أولياء الأمور</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="teaching-strategies">
+                    <div class="evidence-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="evidence-title">التنويع في استراتيجيات التدريس</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="student-improvement">
+                    <div class="evidence-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="evidence-title">تحسين نتائج المتعلمين</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="learning-plan">
+                    <div class="evidence-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="evidence-title">إعداد وتنفيذ خطة التعلم</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="technology">
+                    <div class="evidence-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="evidence-title">توظيف تقنيات ووسائل التعلم المناسبة</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="learning-environment">
+                    <div class="evidence-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="evidence-title">تهيئة البيئة التعليمية</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="classroom-management">
+                    <div class="evidence-icon">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <div class="evidence-title">الإدارة الصفية</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="student-analysis">
+                    <div class="evidence-icon">
+                        <i class="fas fa-analytics"></i>
+                    </div>
+                    <div class="evidence-title">تحليل نتائج المتعلمين وتشخيص مستوياتهم</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+                
+                <div class="evidence-card" data-category="evaluation-methods">
+                    <div class="evidence-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <div class="evidence-title">تنويع اساليب التقويم</div>
+                    <div class="evidence-count">0 شواهد</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة عرض الشواهد لكل نوع -->
+        <div id="evidenceList" class="evidence-list">
+            <div class="evidence-header">
+                <div>
+                    <h1 id="categoryTitle">أداء الواجبات الوظيفية</h1>
+                </div>
+                <div class="evidence-actions">
+                    <button class="back-btn" id="backToCategories">
+                        <i class="fas fa-arrow-right"></i>
+                        الرجوع
+                    </button>
+                    <button class="add-btn" id="addEvidenceBtn">
+                        <i class="fas fa-plus"></i>
+                        إضافة شاهد
+                    </button>
+                </div>
+            </div>
+            
+            <div id="evidenceItems" class="evidence-items">
+                <!-- سيتم ملء هذا القسم بالشواهد باستخدام JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- شريط التنقل -->
+    <div class="nav-container">
+        <a href="classes.html" class="nav-item">
+            <i class="fas fa-users"></i>
+            الفصول
+        </a>
+        <a href="preparation.html" class="nav-item">
+            <i class="fas fa-book"></i>
+            التحضير
+        </a>
+        <a href="evidence.html" class="nav-item active">
+            <i class="fas fa-clipboard-list"></i>
+            الشواهد
+        </a>
+        <a href="ai.html" class="nav-item">
+            <i class="fas fa-robot"></i>
+            الذكاء الاصطناعي
+        </a>
+        <a href="settings.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+            الإعدادات
+        </a>
+    </div>
+    
+    <!-- مودال إضافة/تحرير شاهد -->
+    <div class="modal-overlay" id="evidenceModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeEvidenceModal">&times;</button>
+            <div class="modal-header">
+                <h2 id="modalTitle">إضافة شاهد جديد</h2>
+            </div>
+            
+            <div class="steps-indicator">
+                <div class="step-dot active" data-step="1"></div>
+                <div class="step-dot" data-step="2"></div>
+                <div class="step-dot" data-step="3"></div>
+                <div class="step-dot" data-step="4"></div>
+            </div>
+            
+            <form id="evidenceForm">
+                <input type="hidden" id="evidenceId">
+                <input type="hidden" id="categoryId">
+                
+                <!-- الخطوة 1: عنصر التقييم -->
+                <div class="form-step active" id="step1">
+                    <div class="form-group">
+                        <label class="form-label">عنصر التقييم</label>
+                        <input type="text" class="form-control" id="evaluationElement" required placeholder="أدخل عنصر التقييم للشاهد">
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">إلغاء</button>
+                        <button type="button" class="btn btn-primary" id="nextStep1">التالي</button>
+                    </div>
+                </div>
+                
+                <!-- الخطوة 2: الوصف -->
+                <div class="form-step" id="step2">
+                    <div class="form-group">
+                        <label class="form-label">وصف الشاهد</label>
+                        <textarea class="form-control" id="evidenceDescription" required placeholder="اكتب وصف تفصيلي للشاهد"></textarea>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" id="prevStep2">السابق</button>
+                        <button type="button" class="btn btn-primary" id="nextStep2">التالي</button>
+                    </div>
+                </div>
+                
+                <!-- الخطوة 3: المرفقات -->
+                <div class="form-step" id="step3">
+                    <div class="form-group">
+                        <label class="form-label">المرفقات</label>
+                        <div class="upload-container" id="uploadContainer">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">
+                                اسحب الملفات هنا أو انقر للتحميل
+                            </div>
+                            <input type="file" id="fileUpload" multiple style="display: none;">
+                        </div>
+                        
+                        <div class="uploaded-files" id="uploadedFiles">
+                            <!-- سيتم ملؤها بواسطة JavaScript -->
+                        </div>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" id="prevStep3">السابق</button>
+                        <button type="button" class="btn btn-primary" id="nextStep3">التالي</button>
+                    </div>
+                </div>
+                
+                <!-- الخطوة 4: المعاينة -->
+                <div class="form-step" id="step4">
+                    <h3>معاينة الشاهد</h3>
+                    
+                    <div class="preview-container">
+                        <div class="preview-section">
+                            <div class="preview-label">عنصر التقييم</div>
+                            <div class="preview-content" id="previewElement"></div>
+                        </div>
+                        
+                        <div class="preview-section">
+                            <div class="preview-label">الوصف</div>
+                            <div class="preview-content" id="previewDescription"></div>
+                        </div>
+                        
+                        <div class="preview-section">
+                            <div class="preview-label">المرفقات</div>
+                            <div class="preview-files" id="previewFiles">
+                                <div class="no-files">لا يوجد مرفقات</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" id="prevStep4">تعديل</button>
+                        <button type="submit" class="btn btn-primary" id="saveEvidence">حفظ الشاهد</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // استرجاع بيانات الشواهد من التخزين المحلي
+        let evidenceData = JSON.parse(localStorage.getItem('evidenceData')) || {};
+        
+        // المتغيرات العالمية
+        let currentCategory = '';
+        let uploadedFiles = [];
+        let currentStep = 1;
+        let editingEvidenceId = null;
+        
+        // عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث عداد الشواهد لكل قسم
+            updateEvidenceCounts();
+            
+            // إضافة حدث النقر لبطاقات الشواهد
+            setupCategoryCards();
+            
+            // زر الرجوع إلى الفئات
+            document.getElementById('backToCategories').addEventListener('click', function() {
+                document.getElementById('evidenceList').style.display = 'none';
+                document.getElementById('evidenceCategories').style.display = 'block';
+            });
+            
+            // زر إضافة شاهد
+            document.getElementById('addEvidenceBtn').addEventListener('click', function() {
+                resetEvidenceForm();
+                document.getElementById('categoryId').value = currentCategory;
+                document.getElementById('modalTitle').textContent = 'إضافة شاهد جديد';
+                document.getElementById('evidenceModal').style.display = 'flex';
+            });
+            
+            // زر إغلاق المودال
+            document.getElementById('closeEvidenceModal').addEventListener('click', function() {
+                document.getElementById('evidenceModal').style.display = 'none';
+            });
+            
+            // أزرار التنقل بين خطوات الإضافة
+            document.getElementById('nextStep1').addEventListener('click', function() {
+                if (document.getElementById('evaluationElement').value.trim() === '') {
+                    alert('يرجى إدخال عنصر التقييم');
+                    return;
+                }
+                goToStep(2);
+            });
+            
+            document.getElementById('prevStep2').addEventListener('click', function() {
+                goToStep(1);
+            });
+            
+            document.getElementById('nextStep2').addEventListener('click', function() {
+                if (document.getElementById('evidenceDescription').value.trim() === '') {
+                    alert('يرجى إدخال وصف الشاهد');
+                    return;
+                }
+                goToStep(3);
+            });
+            
+            document.getElementById('prevStep3').addEventListener('click', function() {
+                goToStep(2);
+            });
+            
+            document.getElementById('nextStep3').addEventListener('click', function() {
+                updatePreview();
+                goToStep(4);
+            });
+            
+            document.getElementById('prevStep4').addEventListener('click', function() {
+                goToStep(3);
+            });
+            
+            document.getElementById('cancelBtn').addEventListener('click', function() {
+                document.getElementById('evidenceModal').style.display = 'none';
+            });
+            
+            // معالجة رفع الملفات
+            setupFileUpload();
+            
+            // معالجة تقديم النموذج
+            document.getElementById('evidenceForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveEvidence();
+            });
+            
+            // البحث في الشواهد
+            document.getElementById('searchEvidence').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const cards = document.querySelectorAll('.evidence-card');
+                
+                cards.forEach(card => {
+                    const title = card.querySelector('.evidence-title').textContent.toLowerCase();
+                    if (title.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+            
+            // إغلاق المودال عند النقر خارجه
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) {
+                    // التحقق من وجود تغييرات قبل الإغلاق
+                    if (hasUnsavedChanges()) {
+                        if (confirm('لديك تغييرات غير محفوظة. هل تريد إغلاق النافذة؟')) {
+                            e.target.style.display = 'none';
+                        }
+                    } else {
+                        e.target.style.display = 'none';
+                    }
+                }
+            });
+        });
+        
+        // تهيئة بطاقات الفئات
+        function setupCategoryCards() {
+            const cards = document.querySelectorAll('.evidence-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    currentCategory = this.getAttribute('data-category');
+                    const categoryTitle = this.querySelector('.evidence-title').textContent;
+                    
+                    document.getElementById('categoryTitle').textContent = categoryTitle;
+                    document.getElementById('evidenceCategories').style.display = 'none';
+                    document.getElementById('evidenceList').style.display = 'block';
+                    
+                    loadEvidenceItems(currentCategory);
+                });
+            });
+        }
+        
+        // تحديث عدد الشواهد لكل فئة
+        function updateEvidenceCounts() {
+            const categories = document.querySelectorAll('.evidence-card');
+            
+            categories.forEach(category => {
+                const categoryId = category.getAttribute('data-category');
+                const count = getCategoryCount(categoryId);
+                
+                const countElement = category.querySelector('.evidence-count');
+                countElement.textContent = count + ' ' + getCountText(count);
+            });
+        }
+        
+        // الحصول على عدد الشواهد لفئة معينة
+        function getCategoryCount(categoryId) {
+            if (!evidenceData[categoryId]) return 0;
+            return Object.keys(evidenceData[categoryId]).length;
+        }
+        
+        // تنسيق كلمة "شواهد" حسب العدد
+        function getCountText(count) {
+            if (count === 0) return 'شواهد';
+            else if (count === 1) return 'شاهد';
+            else if (count === 2) return 'شاهدين';
+            else if (count >= 3 && count <= 10) return 'شواهد';
+            else return 'شاهدًا';
+        }
+        
+        // تحميل عناصر الشواهد لفئة معينة
+        function loadEvidenceItems(categoryId) {
+            const container = document.getElementById('evidenceItems');
+            container.innerHTML = '';
+            
+            // التحقق من وجود شواهد للفئة
+            if (!evidenceData[categoryId] || Object.keys(evidenceData[categoryId]).length === 0) {
+                container.innerHTML = `
+                    <div class="no-items">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>لا توجد شواهد</h3>
+                        <p>اضغط على زر "إضافة شاهد" لإضافة شاهد جديد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // إضافة الشواهد الموجودة
+            for (const evidenceId in evidenceData[categoryId]) {
+                const evidence = evidenceData[categoryId][evidenceId];
+                
+                const item = document.createElement('div');
+                item.className = 'evidence-item';
+                
+                // تنسيق التاريخ
+                const date = new Date(evidence.date);
+                const formattedDate = date.toLocaleDateString('ar-SA', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+                
+                item.innerHTML = `
+                    <div class="evidence-date">${formattedDate}</div>
+                    <div class="evidence-item-title">${evidence.evaluationElement}</div>
+                    <div class="evidence-desc">${evidence.description.substring(0, 100)}${evidence.description.length > 100 ? '...' : ''}</div>
+                    <div class="evidence-actions">
+                        <button class="edit-btn" data-id="${evidenceId}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="delete-btn" data-id="${evidenceId}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(item);
+            }
+            
+            // إضافة أحداث للأزرار
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const evidenceId = this.getAttribute('data-id');
+                    editEvidence(categoryId, evidenceId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const evidenceId = this.getAttribute('data-id');
+                    if (confirm('هل أنت متأكد من حذف هذا الشاهد؟')) {
+                        deleteEvidence(categoryId, evidenceId);
+                    }
+                });
+            });
+            
+            // إضافة حدث للنقر على عنصر الشاهد
+            document.querySelectorAll('.evidence-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const evidenceId = this.querySelector('.evidence-actions .edit-btn').getAttribute('data-id');
+                    viewEvidence(categoryId, evidenceId);
+                });
+            });
+        }
+        
+        // تحرير شاهد موجود
+        function editEvidence(categoryId, evidenceId) {
+            const evidence = evidenceData[categoryId][evidenceId];
+            
+            // ملء البيانات في النموذج
+            document.getElementById('evidenceId').value = evidenceId;
+            document.getElementById('categoryId').value = categoryId;
+            document.getElementById('evaluationElement').value = evidence.evaluationElement;
+            document.getElementById('evidenceDescription').value = evidence.description;
+            
+            // إعادة تهيئة الملفات
+            uploadedFiles = [...evidence.attachments];
+            updateFilePreview();
+            
+            // تعيين عنوان المودال
+            document.getElementById('modalTitle').textContent = 'تعديل الشاهد';
+            
+            // إظهار المودال وإعادة الخطوات إلى الخطوة الأولى
+            document.getElementById('evidenceModal').style.display = 'flex';
+            goToStep(1);
+            
+            editingEvidenceId = evidenceId;
+        }
+        
+        // عرض تفاصيل شاهد
+        function viewEvidence(categoryId, evidenceId) {
+            // يمكن إضافة مودال لعرض تفاصيل الشاهد بشكل كامل
+            editEvidence(categoryId, evidenceId);
+        }
+        
+        // حذف شاهد
+        function deleteEvidence(categoryId, evidenceId) {
+            delete evidenceData[categoryId][evidenceId];
+            
+            // إذا لم يعد هناك شواهد في الفئة، قم بإنشاء كائن فارغ
+            if (Object.keys(evidenceData[categoryId]).length === 0) {
+                evidenceData[categoryId] = {};
+            }
+            
+            // حفظ البيانات وتحديث العرض
+            localStorage.setItem('evidenceData', JSON.stringify(evidenceData));
+            loadEvidenceItems(categoryId);
+            updateEvidenceCounts();
+        }
+        
+        // إعداد رفع الملفات
+        function setupFileUpload() {
+            const uploadContainer = document.getElementById('uploadContainer');
+            const fileUpload = document.getElementById('fileUpload');
+            
+            // فتح مربع حوار اختيار الملفات عند النقر على المنطقة
+            uploadContainer.addEventListener('click', function() {
+                fileUpload.click();
+            });
+            
+            // معالجة اختيار الملفات
+            fileUpload.addEventListener('change', function() {
+                handleFileUpload(this.files);
+            });
+            
+            // سحب وإفلات الملفات
+            uploadContainer.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.style.borderColor = 'var(--primary-color)';
+                this.style.backgroundColor = '#f0f9f7';
+            });
+            
+            uploadContainer.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.style.borderColor = '#ddd';
+                this.style.backgroundColor = '';
+            });
+            
+            uploadContainer.addEventListener('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.style.borderColor = '#ddd';
+                this.style.backgroundColor = '';
+                
+                if (e.dataTransfer.files.length > 0) {
+                    handleFileUpload(e.dataTransfer.files);
+                }
+            });
+        }
+        
+        // معالجة رفع الملفات
+        function handleFileUpload(files) {
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // تحويل الملف إلى قاعدة64
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const fileData = {
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: e.target.result
+                    };
+                    
+                    uploadedFiles.push(fileData);
+                    updateFilePreview();
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // تحديث معاينة الملفات
+        function updateFilePreview() {
+            const container = document.getElementById('uploadedFiles');
+            container.innerHTML = '';
+            
+            uploadedFiles.forEach((file, index) => {
+                const preview = document.createElement('div');
+                preview.className = 'file-preview';
+                
+                let content;
+                if (file.type.startsWith('image/')) {
+                    content = `<img src="${file.data}" alt="${file.name}">`;
+                } else {
+                    // رمز نوع الملف حسب امتداده
+                    const extension = file.name.split('.').pop().toLowerCase();
+                    let icon = 'fas fa-file';
+                    
+                    if (['pdf'].includes(extension)) {
+                        icon = 'fas fa-file-pdf';
+                    } else if (['doc', 'docx'].includes(extension)) {
+                        icon = 'fas fa-file-word';
+                    } else if (['xls', 'xlsx'].includes(extension)) {
+                        icon = 'fas fa-file-excel';
+                    } else if (['ppt', 'pptx'].includes(extension)) {
+                        icon = 'fas fa-file-powerpoint';
+                    } else if (['zip', 'rar'].includes(extension)) {
+                        icon = 'fas fa-file-archive';
+                    } else if (['mp3', 'wav', 'ogg'].includes(extension)) {
+                        icon = 'fas fa-file-audio';
+                    } else if (['mp4', 'avi', 'mov'].includes(extension)) {
+                        icon = 'fas fa-file-video';
+                    }
+                    
+                    content = `
+                        <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+                            <i class="${icon}" style="font-size: 24px; color: #777;"></i>
+                        </div>
+                        <div class="file-name">${file.name}</div>
+                    `;
+                }
+                
+                preview.innerHTML = content;
+                
+                // زر حذف الملف
+                const removeButton = document.createElement('div');
+                removeButton.className = 'remove-file';
+                removeButton.innerHTML = '<i class="fas fa-times"></i>';
+                removeButton.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    uploadedFiles.splice(index, 1);
+                    updateFilePreview();
+                });
+                
+                preview.appendChild(removeButton);
+                container.appendChild(preview);
+            });
+        }
+        
+        // تحديث المعاينة قبل الحفظ
+        function updatePreview() {
+            document.getElementById('previewElement').textContent = document.getElementById('evaluationElement').value;
+            document.getElementById('previewDescription').textContent = document.getElementById('evidenceDescription').value;
+            
+            // تحديث معاينة المرفقات
+            const previewFiles = document.getElementById('previewFiles');
+            previewFiles.innerHTML = '';
+            
+            if (uploadedFiles.length === 0) {
+                previewFiles.innerHTML = '<div class="no-files">لا يوجد مرفقات</div>';
+                return;
+            }
+            
+            uploadedFiles.forEach(file => {
+                const preview = document.createElement('div');
+                preview.className = 'file-preview';
+                
+                let content;
+                if (file.type.startsWith('image/')) {
+                    content = `<img src="${file.data}" alt="${file.name}">`;
+                } else {
+                    // رمز نوع الملف حسب امتداده
+                    const extension = file.name.split('.').pop().toLowerCase();
+                    let icon = 'fas fa-file';
+                    
+                    if (['pdf'].includes(extension)) {
+                        icon = 'fas fa-file-pdf';
+                    } else if (['doc', 'docx'].includes(extension)) {
+                        icon = 'fas fa-file-word';
+                    } else if (['xls', 'xlsx'].includes(extension)) {
+                        icon = 'fas fa-file-excel';
+                    } else if (['ppt', 'pptx'].includes(extension)) {
+                        icon = 'fas fa-file-powerpoint';
+                    } else if (['zip', 'rar'].includes(extension)) {
+                        icon = 'fas fa-file-archive';
+                    } else if (['mp3', 'wav', 'ogg'].includes(extension)) {
+                        icon = 'fas fa-file-audio';
+                    } else if (['mp4', 'avi', 'mov'].includes(extension)) {
+                        icon = 'fas fa-file-video';
+                    }
+                    
+                    content = `
+                        <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+                            <i class="${icon}" style="font-size: 24px; color: #777;"></i>
+                        </div>
+                        <div class="file-name">${file.name}</div>
+                    `;
+                }
+                
+                preview.innerHTML = content;
+                previewFiles.appendChild(preview);
+            });
+        }
+        
+        // حفظ الشاهد
+        function saveEvidence() {
+            const evaluationElement = document.getElementById('evaluationElement').value;
+            const description = document.getElementById('evidenceDescription').value;
+            const categoryId = document.getElementById('categoryId').value;
+            const evidenceId = document.getElementById('evidenceId').value || generateId();
+            
+            // إنشاء كائن الشاهد
+            const evidence = {
+                evaluationElement,
+                description,
+                attachments: uploadedFiles,
+                date: new Date().toISOString()
+            };
+            
+            // تأكد من وجود هيكل البيانات المناسب
+            if (!evidenceData[categoryId]) {
+                evidenceData[categoryId] = {};
+            }
+            
+            // حفظ البيانات
+            evidenceData[categoryId][evidenceId] = evidence;
+            localStorage.setItem('evidenceData', JSON.stringify(evidenceData));
+            
+            // تحديث العرض
+            document.getElementById('evidenceModal').style.display = 'none';
+            loadEvidenceItems(categoryId);
+            updateEvidenceCounts();
+            
+            // إعادة تعيين النموذج
+            resetEvidenceForm();
+            
+            // إظهار رسالة التأكيد
+            alert('تم حفظ الشاهد بنجاح');
+        }
+        
+        // إنشاء معرف فريد
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+        
+        // الانتقال بين خطوات الإضافة
+        function goToStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => {
+                s.classList.remove('active');
+            });
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            document.querySelectorAll('.step-dot').forEach(dot => {
+                dot.classList.remove('active');
+            });
+            document.querySelector(`.step-dot[data-step="${step}"]`).classList.add('active');
+            
+            currentStep = step;
+        }
+        
+        // إعادة تعيين نموذج الشاهد
+        function resetEvidenceForm() {
+            document.getElementById('evidenceId').value = '';
+            document.getElementById('evaluationElement').value = '';
+            document.getElementById('evidenceDescription').value = '';
+            uploadedFiles = [];
+            updateFilePreview();
+            goToStep(1);
+            editingEvidenceId = null;
+        }
+        
+        // التحقق من وجود تغييرات غير محفوظة
+        function hasUnsavedChanges() {
+            if (currentStep === 1) {
+                return document.getElementById('evaluationElement').value !== '';
+            } else if (currentStep === 2) {
+                return document.getElementById('evidenceDescription').value !== '';
+            } else if (currentStep === 3) {
+                return uploadedFiles.length > 0;
+            }
+            return false;
+        }
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحضير - نظام إدارة التعليم</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #0a977a;
+            --secondary-color: #f5f5f5;
+            --text-color: #333;
+            --border-radius: 12px;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .class-select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            min-width: 200px;
+        }
+        
+        .date-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .date-picker {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+        }
+        
+        .attendance-table {
+            width: 100%;
+            overflow-x: auto;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .student-name {
+            text-align: right;
+            font-weight: 500;
+        }
+        
+        .status-select {
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+        }
+        
+        .save-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .save-btn:hover {
+            background-color: #077a61;
+        }
+        
+        .nav-container {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #777;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            display: none;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-secondary {
+            background-color: #f1f1f1;
+            color: var(--text-color);
+            border: 1px solid #ddd;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-danger {
+            background-color: #ff5555;
+            color: white;
+        }
+        
+        .warning-message {
+            color: #ff5555;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .locked-day {
+            background-color: #f1f1f1;
+            position: relative;
+        }
+        
+        .locked-day select {
+            background-color: #f1f1f1;
+            cursor: not-allowed;
+        }
+        
+        .lock-icon {
+            color: #aaa;
+            margin-right: 5px;
+        }
+        
+        .day-state {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        .day-state.locked {
+            background-color: #e1e1e1;
+            color: #777;
+        }
+        
+        .day-state.unlocked {
+            background-color: #d1f7ee;
+            color: var(--primary-color);
+        }
+        
+        /* للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .controls, .date-controls {
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .attendance-table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px 5px;
+            }
+            
+            .student-name {
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>التحضير</h1>
+        </div>
+        
+        <div class="controls">
+            <select class="class-select" id="classSelect">
+                <option value="">اختر الفصل</option>
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </select>
+        </div>
+        
+        <div class="date-controls">
+            <label for="datePicker">تاريخ التحضير:</label>
+            <input type="date" id="datePicker" class="date-picker" min="2025-08-24" max="2026-06-21">
+            
+            <div class="day-state locked" id="dayState">
+                <i class="fas fa-lock"></i> مغلق
+            </div>
+        </div>
+        
+        <div class="attendance-table">
+            <table id="attendanceTable">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">م</th>
+                        <th>اسم الطالب</th>
+                        <th style="width: 150px;">الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceBody">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <button id="saveAttendance" class="save-btn">
+            حفظ وتثبيت
+        </button>
+        
+        <div id="noClassSelected" style="text-align: center; margin-top: 100px;">
+            <i class="fas fa-chalkboard-teacher" style="font-size: 50px; color: #ddd; margin-bottom: 20px;"></i>
+            <h3 style="color: #777;">يرجى اختيار فصل لعرض كشف التحضير</h3>
+        </div>
+    </div>
+    
+    <!-- شريط التنقل -->
+    <div class="nav-container">
+        <a href="classes.html" class="nav-item">
+            <i class="fas fa-users"></i>
+            الفصول
+        </a>
+        <a href="preparation.html" class="nav-item active">
+            <i class="fas fa-book"></i>
+            التحضير
+        </a>
+        <a href="evidence.html" class="nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            الشواهد
+        </a>
+        <a href="ai.html" class="nav-item">
+            <i class="fas fa-robot"></i>
+            الذكاء الاصطناعي
+        </a>
+        <a href="settings.html" class="nav-item">
+            <i class="fas fa-cog"></i>
+            الإعدادات
+        </a>
+    </div>
+    
+    <!-- مودال فتح قفل اليوم -->
+    <div class="modal-overlay" id="unlockDayModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeUnlockModal">&times;</button>
+            <div class="modal-header">
+                <h2>فتح قفل التحضير</h2>
+            </div>
+            <div class="warning-message">
+                <i class="fas fa-exclamation-triangle"></i>
+                هل أنت متأكد من فتح قفل تحضير هذا اليوم؟
+            </div>
+            <p style="text-align: center;">ينصح بعدم تعديل سجلات الحضور بعد تثبيتها إلا للضرورة.</p>
+            <button id="confirmUnlock" class="btn-primary">نعم، فتح القفل</button>
+            <button id="cancelUnlock" class="btn-secondary">إلغاء</button>
+        </div>
+    </div>
+
+    <script>
+        // استرجاع بيانات الفصول من التخزين المحلي
+        const classes = JSON.parse(localStorage.getItem('classes')) || [];
+        let currentClass = null;
+        let selectedDate = new Date();
+        
+        // استرجاع بيانات التحضير من التخزين المحلي
+        let attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || {};
+        
+        // تهيئة التاريخ الافتراضي
+        const today = new Date();
+        const formattedDate = formatDateForInput(today);
+        document.getElementById('datePicker').value = formattedDate;
+        
+        // عند تحميل الصفحة
+        window.onload = function() {
+            populateClassSelect();
+            
+            // إخفاء عناصر التحضير حتى يتم اختيار فصل
+            document.querySelector('.date-controls').style.display = 'none';
+            document.querySelector('.attendance-table').style.display = 'none';
+            document.getElementById('saveAttendance').style.display = 'none';
+            
+            // إغلاق المودال عند النقر خارجه
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) {
+                    e.target.style.display = 'none';
+                }
+            });
+        };
+        
+        // ملء قائمة الفصول
+        function populateClassSelect() {
+            const classSelect = document.getElementById('classSelect');
+            
+            if (classes.length === 0) {
+                classSelect.innerHTML = '<option value="">لا توجد فصول</option>';
+                return;
+            }
+            
+            // إضافة الخيار الأول
+            let options = '<option value="">اختر الفصل</option>';
+            
+            // إضافة الفصول
+            classes.forEach((cls, index) => {
+                options += `<option value="${index}">${cls.name} - ${cls.level}</option>`;
+            });
+            
+            classSelect.innerHTML = options;
+        }
+        
+        // عند اختيار فصل
+        document.getElementById('classSelect').addEventListener('change', function() {
+            const classIndex = this.value;
+            
+            if (!classIndex) {
+                // إخفاء عناصر التحضير
+                document.querySelector('.date-controls').style.display = 'none';
+                document.querySelector('.attendance-table').style.display = 'none';
+                document.getElementById('saveAttendance').style.display = 'none';
+                document.getElementById('noClassSelected').style.display = 'block';
+                currentClass = null;
+                return;
+            }
+            
+            currentClass = parseInt(classIndex);
+            
+            // إظهار عناصر التحضير
+            document.querySelector('.date-controls').style.display = 'flex';
+            document.querySelector('.attendance-table').style.display = 'block';
+            document.getElementById('saveAttendance').style.display = 'block';
+            document.getElementById('noClassSelected').style.display = 'none';
+            
+            // استرجاع التاريخ المحدد
+            selectedDate = new Date(document.getElementById('datePicker').value);
+            
+            // التحقق إذا كان يوم عطلة
+            if (isWeekend(selectedDate)) {
+                alert('لا يمكن التحضير في أيام العطلة (الجمعة والسبت)');
+                // تحديد التاريخ لليوم التالي غير عطلة
+                let nextDay = new Date(selectedDate);
+                while (isWeekend(nextDay)) {
+                    nextDay.setDate(nextDay.getDate() + 1);
+                }
+                document.getElementById('datePicker').value = formatDateForInput(nextDay);
+                selectedDate = nextDay;
+            }
+            
+            loadAttendanceData();
+        });
+        
+        // عند تغيير التاريخ
+        document.getElementById('datePicker').addEventListener('change', function() {
+            if (!currentClass) return;
+            
+            selectedDate = new Date(this.value);
+            
+            // التحقق إذا كان يوم عطلة
+            if (isWeekend(selectedDate)) {
+                alert('لا يمكن التحضير في أيام العطلة (الجمعة والسبت)');
+                // تحديد التاريخ لليوم التالي غير عطلة
+                let nextDay = new Date(selectedDate);
+                while (isWeekend(nextDay)) {
+                    nextDay.setDate(nextDay.getDate() + 1);
+                }
+                this.value = formatDateForInput(nextDay);
+                selectedDate = nextDay;
+            }
+            
+            loadAttendanceData();
+        });
+        
+        // تحميل بيانات التحضير للفصل المحدد والتاريخ المحدد
+        function loadAttendanceData() {
+            const dateStr = formatDateKey(selectedDate);
+            const classKey = `class_${currentClass}`;
+            
+            // التحقق إذا كانت بيانات التحضير موجودة
+            const isDataExists = attendanceData[classKey] && attendanceData[classKey][dateStr];
+            const isLocked = isDataExists && attendanceData[classKey][dateStr].locked;
+            
+            // تحديث حالة اليوم
+            const dayState = document.getElementById('dayState');
+            if (isLocked) {
+                dayState.className = 'day-state locked';
+                dayState.innerHTML = '<i class="fas fa-lock"></i> مغلق';
+            } else {
+                dayState.className = 'day-state unlocked';
+                dayState.innerHTML = '<i class="fas fa-unlock"></i> مفتوح';
+            }
+            
+            // النقر على حالة اليوم لفتح القفل
+            dayState.onclick = function() {
+                if (isLocked) {
+                    document.getElementById('unlockDayModal').style.display = 'flex';
+                }
+            };
+            
+            // عرض بيانات الطلاب
+            const attendanceBody = document.getElementById('attendanceBody');
+            attendanceBody.innerHTML = '';
+            
+            const cls = classes[currentClass];
+            
+            cls.students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                
+                // حالة الحضور الافتراضية
+                let attendanceStatus = 'present';
+                
+                // إذا كانت البيانات موجودة، استخدم الحالة المحفوظة
+                if (isDataExists && attendanceData[classKey][dateStr].students[index]) {
+                    attendanceStatus = attendanceData[classKey][dateStr].students[index].status;
+                }
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td class="student-name">${student.name}</td>
+                    <td>
+                        <select class="status-select" data-student="${index}" ${isLocked ? 'disabled' : ''}>
+                            <option value="present" ${attendanceStatus === 'present' ? 'selected' : ''}>حاضر</option>
+                            <option value="absent" ${attendanceStatus === 'absent' ? 'selected' : ''}>غائب</option>
+                            <option value="excused" ${attendanceStatus === 'excused' ? 'selected' : ''}>غائب بعذر</option>
+                        </select>
+                    </td>
+                `;
+                
+                // إضافة فئة للصفوف المغلقة
+                if (isLocked) {
+                    row.classList.add('locked-day');
+                }
+                
+                attendanceBody.appendChild(row);
+            });
+            
+            // تحديث زر الحفظ
+            const saveButton = document.getElementById('saveAttendance');
+            if (isLocked) {
+                saveButton.disabled = true;
+                saveButton.style.backgroundColor = '#aaa';
+                saveButton.textContent = 'مغلق - لا يمكن التعديل';
+            } else {
+                saveButton.disabled = false;
+                saveButton.style.backgroundColor = '';
+                saveButton.textContent = 'حفظ وتثبيت';
+            }
+        }
+        
+        // حفظ بيانات التحضير
+        document.getElementById('saveAttendance').addEventListener('click', function() {
+            if (!currentClass) return;
+            
+            const dateStr = formatDateKey(selectedDate);
+            const classKey = `class_${currentClass}`;
+            
+            // إنشاء مصفوفة لتخزين حالات الطلاب
+            const studentStatuses = [];
+            document.querySelectorAll('.status-select').forEach((select, index) => {
+                studentStatuses.push({
+                    studentIndex: parseInt(select.getAttribute('data-student')),
+                    status: select.value
+                });
+            });
+            
+            // تأكد من وجود هيكل البيانات المناسب
+            if (!attendanceData[classKey]) {
+                attendanceData[classKey] = {};
+            }
+            
+            // تخزين البيانات
+            attendanceData[classKey][dateStr] = {
+                date: selectedDate.toISOString(),
+                students: studentStatuses,
+                locked: true
+            };
+            
+            // حفظ البيانات في التخزين المحلي
+            localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+            
+            // تحديث العرض
+            loadAttendanceData();
+            
+            alert('تم حفظ وتثبيت التحضير بنجاح');
+        });
+        
+        // تأكيد فتح القفل
+        document.getElementById('confirmUnlock').addEventListener('click', function() {
+            if (!currentClass) return;
+            
+            const dateStr = formatDateKey(selectedDate);
+            const classKey = `class_${currentClass}`;
+            
+            // فتح قفل اليوم
+            attendanceData[classKey][dateStr].locked = false;
+            
+            // حفظ البيانات في التخزين المحلي
+            localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+            
+            // تحديث العرض
+            loadAttendanceData();
+            
+            // إغلاق المودال
+            document.getElementById('unlockDayModal').style.display = 'none';
+        });
+        
+        // إلغاء فتح القفل
+        document.getElementById('cancelUnlock').addEventListener('click', function() {
+            document.getElementById('unlockDayModal').style.display = 'none';
+        });
+        
+        // إغلاق مودال فتح القفل
+        document.getElementById('closeUnlockModal').addEventListener('click', function() {
+            document.getElementById('unlockDayModal').style.display = 'none';
+        });
+        
+        // تنسيق التاريخ للاستخدام كمفتاح
+        function formatDateKey(date) {
+            return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+        }
+        
+        // تنسيق التاريخ ليناسب حقل التاريخ
+        function formatDateForInput(date) {
+            const year = date.getFullYear();
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const day = date.getDate().toString().padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        
+        // التحقق إذا كان اليوم عطلة (الجمعة أو السبت)
+        function isWeekend(date) {
+            const day = date.getDay();
+            return day === 5 || day === 6; // 5 = الجمعة، 6 = السبت
+        }
+        
+    </script>
+</body>
+</html>
